@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=27">
+<link rel="stylesheet" href="site.css?v=28">
 </head>
 <body>
 
@@ -55,6 +55,36 @@
         <div><b>Tablette</b>réglages en roulant</div>
         <div><b>En français</b>radio et notices</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AVANT / APRÈS ================= -->
+<section id="immersion" class="tone-black">
+  <div class="wrap">
+    <div class="kicker">L'immersion</div>
+    <h2>Avec ou sans <span>HUD</span></h2>
+    <div class="ba">
+      <figure>
+        <div class="ba-shot hud">
+          <video src="video/hero.mp4" poster="video/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+          <div class="ov rel"><div><span>P3 #22</span><span>-1.2</span></div><div><span>P4 #7</span><span>-0.4</span></div><div class="me"><span>P5</span><span>—</span></div><div><span>P6 #51</span><span>+0.8</span></div><div><span>P7 #36</span><span>+2.1</span></div></div>
+          <div class="ov delta">−0.173</div>
+          <div class="ov fuel">FUEL 42.6 L<br>CONSO 3.12<br>TOURS 13.6</div>
+          <div class="ov std">FREINAGE 120 m<br>RAPPORT 3</div>
+          <div class="ov map"><svg viewBox="0 0 40 40"><path d="M6 30 L10 8 L22 6 L34 14 L30 24 L18 22 L14 34 Z"/></svg></div>
+          <div class="ov inp"><span style="height:80%"></span><span style="height:20%"></span><span style="height:60%"></span><span style="height:40%"></span><span style="height:90%"></span><span style="height:10%"></span><span style="height:70%"></span><span style="height:30%"></span></div>
+          <div class="ov tyre"><span>86°</span><span class="h">98°</span><span>81°</span><span>84°</span></div>
+        </div>
+        <figcaption>Avec HUD</figcaption>
+      </figure>
+      <figure>
+        <div class="ba-shot clean vplay" id="ba-voice">
+          <video src="video/avec-pitbox.mp4" poster="video/hero.jpg" playsinline preload="none" aria-label="Écran sans HUD, le coach de Pit Box parle à la radio"></video>
+          <button class="vplay-btn" type="button" aria-label="Écouter, avec le son"><span class="box"><span class="disc"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="txt"><b>Écouter</b><small>avec le son</small></span></span></button>
+        </div>
+        <figcaption class="red">Avec Pit Box</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -275,10 +305,10 @@
 </section>
 
 <script>
-/* Vidéo « L'environnement Pit Box » : affiche + bouton, lancée au clic avec le son. */
-(function(){var b=document.getElementById('env-video');if(!b)return;var v=b.querySelector('video'),k=b.querySelector('.vplay-btn');
+/* Vidéos « avec Pit Box » et « L'environnement Pit Box » : affiche + bouton, lancées au clic avec le son. */
+['env-video','ba-voice'].forEach(function(id){var b=document.getElementById(id);if(!b)return;var v=b.querySelector('video'),k=b.querySelector('.vplay-btn');
 k.addEventListener('click',function(){b.classList.add('on');v.controls=true;v.muted=false;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play();});});
-v.addEventListener('ended',function(){b.classList.remove('on');v.controls=false;v.load();});})();
+v.addEventListener('ended',function(){b.classList.remove('on');v.controls=false;v.load();});});
 </script>
 <script src="site.js?v=19"></script>
 <script>
