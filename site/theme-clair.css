@@ -48,3 +48,4 @@ body.clair .pill{color:#fff}
 body.clair .card .img.pitcrew{background:radial-gradient(ellipse at 30% 30%,#2a3a5f 0%,#0F1B3D 80%)}
 body.clair .card .n{background:rgba(15,27,61,.75)}
 body.clair .games figure{background:var(--navy)}body.clair .games figcaption{color:#D5DCE7}
+body.clair .cards.lead4{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:900px){body.clair .cards.lead4{grid-template-columns:minmax(0,1fr)}}
