@@ -1,0 +1,50 @@
+/* Accueil, direction 2 « bandeau stand, corps clair » (Pat, 6/12) : bandeaux bleu nuit, contenu clair et lisible.
+   Chargé après site.css sur l'accueil seulement (body.clair) ; les pages des modules restent sombres pour l'instant. */
+body.clair{
+  --bg:#EEF2F7; --bg2:#E4EAF2; --panel:#FFFFFF; --panel2:#F6F8FB; --line:#DCE3EC; --line2:#C9D3E0;
+  --text:#0F1B3D; --muted:#3E4C63; --dim:#5B6B82; --accent:#E10600; --info:#0F1B3D; --ok:#15803D; --guide:#D9660A;
+  --navy:#0F1B3D;
+  color-scheme:light; background:var(--bg); color:var(--text); font-size:17px;
+}
+body.clair .tone-steel,body.clair .tone-black{background:var(--bg);border-block:1px solid #DCE3EC;--panel:#FFFFFF;--panel2:#F6F8FB;--line:#DCE3EC;--line2:#C9D3E0;--muted:#3E4C63;--dim:#5B6B82}
+body.clair .tone-navy{background:#FFFFFF;border-block:1px solid var(--line)}
+body.clair .tone-deep{background:var(--bg2);border-block:1px solid var(--line)}
+body.clair .lead{font-size:19px}
+/* Bandeaux sombres : le haut (vidéo) et le bandeau défilant gardent l'identité bleu nuit. */
+body.clair .hero{--text:#FFFFFF;--muted:#D5DCE7;--dim:#AEB8C8;color:#fff;background:var(--navy)}
+body.clair .hero .veil{background:linear-gradient(90deg,rgba(15,27,61,.94) 0%,rgba(15,27,61,.75) 40%,rgba(15,27,61,.2) 78%,rgba(15,27,61,.45) 100%)}
+body.clair .hero .strip{background:rgba(15,27,61,.85)}
+body.clair .ticker{background:var(--navy)}
+body.clair .ticker .run span{color:#FFFFFF}
+body.clair .ticker .run span b{color:#FFB066}
+body.clair .ticker .run span::after{background:#FF8A1F}
+/* Boutons */
+body.clair .btn{background:#FFFFFF;color:var(--navy);border-color:var(--line2)}
+body.clair .btn:hover{background:#F1F4F9}
+body.clair .btn.red{background:#E10600;color:#fff;border-color:#E10600}
+body.clair .btn.red:hover{background:#C40500}
+body.clair .hero .btn:not(.red){background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.35)}
+/* Cartes des modules */
+body.clair .card{background:#FFFFFF;border-color:var(--line);box-shadow:0 1px 2px rgba(15,27,61,.06)}
+body.clair .card:hover{border-color:#AFBDD0;box-shadow:0 8px 24px rgba(15,27,61,.10)}
+body.clair .card .img::after{background:linear-gradient(180deg,rgba(255,255,255,0) 55%,rgba(255,255,255,.9))}
+body.clair .card.feature .img::after{background:linear-gradient(90deg,rgba(255,255,255,0) 60%,#FFFFFF)}
+body.clair .card h4{color:var(--navy)}
+body.clair .card p{font-size:15.5px}
+body.clair .steps li,body.clair table.ref td{color:var(--muted)}
+/* Encadré donateurs */
+body.clair .donor-box{background:#FFF4EA;border-color:#F3B27A}
+body.clair .donor-head h3{color:var(--navy)}
+body.clair .donor-items b{color:#B4530A}
+body.clair .donor-items span{color:var(--muted)}
+body.clair .offer-text .donor-box .btn.gold{color:#1a0d00}
+/* Blocs restés sombres dans site.css */
+body.clair .offer th{background:#F1F4F9;color:var(--navy)}
+body.clair .offer th.full{background:#FDECEC;border-left:1px solid rgba(225,6,0,.25)}
+body.clair .offer td:nth-child(3){background:#FFF7F7}
+body.clair .pledge span{background:#FFFFFF;color:var(--navy)}
+body.clair .support{background:#FFFFFF;border-color:var(--line)}
+body.clair .pill{color:#fff}
+body.clair .card .img.pitcrew{background:radial-gradient(ellipse at 30% 30%,#2a3a5f 0%,#0F1B3D 80%)}
+body.clair .card .n{background:rgba(15,27,61,.75)}
+body.clair .games figure{background:var(--navy)}body.clair .games figcaption{color:#D5DCE7}
