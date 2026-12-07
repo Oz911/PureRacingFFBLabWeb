@@ -113,19 +113,24 @@ window.addEventListener('message',function(e){
 Même principe que l'accueil : une page Odoo par module (section en Hauteur « Automatique » ; le cadre sort de la colonne Odoo grâce à width:100vw), un seul bloc « Embed Code » pleine largeur
 (section sans marge, fond #070E2A). Seule l'adresse change (`training.html`, puis `spotter.html`…).
 
-| Page Odoo | Fichier (à mettre dans src=) |
-| --- | --- |
-| /spotter | site/spotter.html |
-| /training | site/training.html |
-| /telemetrie | site/telemetrie.html |
-| /ingenieur | site/ingenieur.html |
-| /engine-bass-shaker | site/engine.html |
-| /motion | site/motion.html |
-| /ffb-analyzer | site/ffb-analyzer.html |
-| /dashboard | site/dash.html |
+| Page Odoo | Menu | Fichier (à mettre dans src=) |
+| --- | --- | --- |
+| /spotter | Spotter | site/spotter.html |
+| /training | Ingénieur performance | site/training.html |
+| /ingenieur | Ingénieur de course | site/ingenieur.html |
+| /strategie | Ingénieur stratégie (**page à créer**) | site/strategie.html |
+| /motion | Motion | site/motion.html |
+| /engine-bass-shaker | Engine | site/engine.html |
+| /ffb-analyzer | FFB Analyzer | site/ffb-analyzer.html |
+| /dashboard | Dash | site/dash.html |
+
+**Télémétrie supprimée (7/12)** : retirer `/telemetrie` du menu, puis Site web → Configuration → Redirections :
+`/telemetrie` → `/training`, type 301. (En secours, `site/telemetrie.html` renvoie aussi vers la page de l'ingénieur performance.)
+
+Pages claires (7/12) : fond du cadre `#EEF2F7` au lieu de `#070e2a`, pour éviter un flash sombre au chargement.
 
 ```html
-<iframe id="prfx-page" src="https://oz911.github.io/PureRacingFFBLabWeb/site/training.html" title="Pure Racing FX — Training" style="display:block;width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);height:3600px;border:0;background:#070e2a"></iframe>
+<iframe id="prfx-page" src="https://oz911.github.io/PureRacingFFBLabWeb/site/training.html" title="Pure Racing FX — Ingénieur performance" style="display:block;width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);height:3600px;border:0;background:#EEF2F7"></iframe>
 <script>
 window.addEventListener('message',function(e){
   if(e.origin!=='https://oz911.github.io'||!e.data)return;

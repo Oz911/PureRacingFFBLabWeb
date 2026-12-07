@@ -8,26 +8,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=29">
+<link rel="stylesheet" href="site.css?v=30">
+<link rel="stylesheet" href="theme-clair.css?v=2">
 </head>
-<body>
+<body class="clair">
 <!-- ================= EN-TÊTE DU MODULE ================= -->
-<header class="mhero plain">
+<header class="mhero">
+  <div class="bg" style="background-image:url(img/ffb.jpg)"></div>
+  <div class="veil"></div>
   <div class="wrap">
-    <div class="crumbs"><a data-page="accueil">Pit Box</a> › <b>Module 08</b> · FFB Analyzer</div>
+    <div class="crumbs"><a data-page="accueil">Pit Box</a> › <b>Module 07</b> · FFB Analyzer</div>
     <h1>Pure Racing <span>FFB Analyzer</span></h1>
     <div class="sub">Force feedback <span>mesuré</span></div>
     <p class="lead">FFB Analyzer mesure le signal de force feedback pendant que tu roules : la part du tour passée en écrêtage, la marge qui te reste, le couple de la voiture. Tu sais si ton réglage sature, et de combien.</p>
-    <div class="chips"><span class="red">Le Mans Ultimate</span><span class="">rFactor 2</span><span class="">Assetto Corsa</span><span class="">Verdict à chaque tour</span></div>
+    <div class="chips"><span class="red">Le Mans Ultimate</span><span class="">Écrêtage</span><span class="">Couple de la voiture</span><span class="">Verdict à chaque tour</span></div>
   </div>
 </header>
-<section class="tone-steel" id="demo">
-  <div class="wrap">
-    <div class="kicker">En direct</div>
-    <h2>Ton FFB, <span>tour par tour</span></h2>
-    <div class="live-intro"><p class="lead">Le signal des 10 dernières secondes, et pour chaque tour un verdict clair.</p><ul><li><span><b>Écrêtage du tour</b> : la part du temps passée au-dessus du seuil, en roulant.</span></li><li><span><b>Niveau de référence</b> : les appuis forts réels, sans les pointes isolées des vibreurs.</span></li><li><span><b>Couple voiture</b> (LMU, rFactor 2) : le couple de colonne, ramené à une valeur comparable d'une voiture à l'autre.</span></li><li><span><b>Verdict</b> : correct, à surveiller, écrêtage excessif ou marge excessive.</span></li></ul></div>
-    <div class="demo-frame"><iframe id="ffb-demo" src="../analyzer/?v=20261117" title="Démonstration de FFB Analyzer"></iframe></div>
-    <p class="capnote">Démonstration : valeurs simulées dans ton navigateur, avec les mêmes règles de calcul que le module. Aucune donnée n'est mesurée.</p>
+<section class="tone-steel">
+  <div class="wrap feat">
+    <div class="txt">
+      <div class="kicker">En direct</div>
+      <h2>Ton FFB, <span>tour par tour</span></h2>
+      <p>Le signal des 10 dernières secondes, et pour chaque tour un verdict clair.</p><ul><li><span><b>Écrêtage du tour</b> : la part du temps passée au-dessus du seuil, en roulant.</span></li><li><span><b>Niveau de référence</b> : les appuis forts réels, sans les pointes isolées des vibreurs.</span></li><li><span><b>Couple voiture</b> : le couple de colonne, ramené à une valeur comparable d'une voiture à l'autre.</span></li><li><span><b>Verdict</b> : correct, à surveiller, écrêtage excessif ou marge excessive.</span></li></ul>
+    </div>
+    <div><div class="cap"><img src="captures/ffb.jpg?v=20261120" alt="FFB Analyzer : signal en direct, écrêtage, niveau de référence et tours de la session" loading="lazy"></div></div>
   </div>
 </section>
 <section class="tone-navy">
@@ -38,29 +42,21 @@
     <div class="grid3"><div class="box"><b>Moins de 0,5 %</b><p>Correct : ton FFB garde ses détails.</p></div><div class="box"><b>De 0,5 à 2 %</b><p>À surveiller : le signal sature par moments.</p></div><div class="box"><b>Plus de 2 %</b><p>Écrêtage excessif : baisse la force dans le jeu.</p></div></div>
   </div>
 </section>
-<section class="tone-steel">
-  <div class="wrap">
-    <div class="kicker">Au quotidien</div>
-    <h2>Rien <span>à configurer</span></h2>
-    <div class="grid3"><div class="box"><b>Sources automatiques</b><p>Lance le jeu et sors en piste : le jeu est détecté, le signal FFB et le couple voiture sont trouvés tout seuls, l'enregistrement démarre dès que la voiture roule.</p></div><div class="box"><b>Sur ta tablette</b><p>La page du module s'ouvre sur une tablette ou un téléphone du même Wi-Fi : signal, tours et carte du circuit en roulant.</p></div><div class="box"><b>Au bouton du volant</b><p>Démarrer ou arrêter l'enregistrement, nouvelle session, repère. L'événement « écrêtage » peut déclencher un effet ShakeIt ou un voyant.</p></div></div>
-    <div class="grid3"><div class="box"><b>Tours exclus</b><p>Choc, sortie de piste, tête-à-queue ou tour plus lent que 107 % du meilleur : le tour reste affiché, mais ne compte ni pour le verdict, ni pour le conseil.</p></div><div class="box"><b>Couple voiture</b><p>En LMU et rFactor 2 : le couple de colonne du tour, ramené à un couple voiture équivalent avec tes réglages du jeu (STC, force, multiplicateur).</p></div><div class="box"><b>Sessions enregistrées</b><p>Une session par jeu, voiture et circuit : un fichier de mesures ouvrable dans Excel et le bilan de chaque tour.</p></div></div>
-  </div>
-</section>
 <!-- ================= BON À SAVOIR ================= -->
-<section class="tone-navy">
+<section class="tone-steel">
   <div class="wrap">
     <div class="kicker">Bon à savoir</div>
     <h2>Avant <span>de commencer</span></h2>
     <div class="tbl">
       <table class="ref">
         <thead><tr><th>Point</th><th>Ce qu'il faut savoir</th></tr></thead>
-        <tbody><tr><td>Ce qui est mesuré</td><td>Le signal FFB que le jeu publie, pas le couple produit par ta base : l'écrêtage de son pilote n'est pas vu.</td></tr><tr><td>Jeux</td><td>Le Mans Ultimate, rFactor 2, Assetto Corsa (et les jeux qui publient leur FFB dans SimHub).</td></tr><tr><td>Sessions</td><td>Chaque séance est enregistrée : tu compares tes réglages d'un jour à l'autre.</td></tr><tr><td>Tablette</td><td>Une page de suivi en direct s'ouvre sur une tablette ou un téléphone du même Wi-Fi.</td></tr></tbody>
+        <tbody><tr><td>Ce qui est mesuré</td><td>Le signal FFB que le jeu publie, pas le couple produit par ta base : l'écrêtage de son pilote n'est pas vu.</td></tr><tr><td>Jeu</td><td>Le Mans Ultimate.</td></tr><tr><td>Sessions</td><td>Chaque séance est enregistrée : tu compares tes réglages d'un jour à l'autre.</td></tr><tr><td>Tablette</td><td>Une page de suivi en direct s'ouvre sur une tablette ou un téléphone du même Wi-Fi.</td></tr></tbody>
       </table>
     </div>
   </div>
 </section>
 <!-- ================= SUITE ================= -->
-<section class="tone-steel">
+<section class="tone-navy">
   <div class="wrap">
     <div class="next">
       <div>
@@ -68,20 +64,13 @@
         <p>Des tableaux de bord SimHub pour tous les styles de pilotage.</p>
       </div>
       <div class="links">
-        <a class="btn" data-page="dash">09 · Dash →</a>
+        <a class="btn" data-page="dash">08 · Dash →</a>
         <a class="btn red" data-prfx="download" target="_top" href="#">Télécharger Pit Box</a>
       </div>
     </div>
   </div>
 </section>
 
-<script src="site.js?v=19"></script>
-<script>
-// Hauteur de la démo : envoyée par la page de démonstration (même site), le cadre s'ajuste.
-window.addEventListener('message',function(e){
-  if(!e.data||!e.data.prfxDemoHeight)return;
-  var f=document.getElementById('ffb-demo'); if(f) f.style.height=e.data.prfxDemoHeight+'px';
-});
-</script>
+<script src="site.js?v=30"></script>
 </body>
 </html>

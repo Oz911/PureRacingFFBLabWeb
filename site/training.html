@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coach Training · Pit Box · Pure Racing FX</title>
-<meta name="description" content="Coach Training, module de Pit Box pour Le Mans Ultimate : chaque tour comparé à un tour de référence, virage par virage, et un coach à la radio qui te guide en roulant.">
+<title>Ingénieur performance · Pit Box · Pure Racing FX</title>
+<meta name="description" content="Ingénieur performance, module de Pit Box pour Le Mans Ultimate : où tu perds du temps, virage par virage, tes séances comparées, et ton ingénieur à la radio qui te guide en roulant.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=29">
-
+<link rel="stylesheet" href="site.css?v=30">
+<link rel="stylesheet" href="theme-clair.css?v=2">
 </head>
-<body>
+<body class="clair">
 
 <!-- ================= EN-TÊTE DU MODULE ================= -->
 <header class="mhero">
   <div class="bg" style="background-image:url(img/training.jpg)"></div>
   <div class="veil"></div>
   <div class="wrap">
-    <div class="crumbs"><a data-page="accueil">Pit Box</a> › <b>Module 02</b> · Coach Training</div>
-    <h1>Pure Racing <span>Coach Training</span></h1>
-    <div class="sub">Tes tours, <span>virage par virage</span></div>
-    <p class="lead">Coach Training compare chacun de tes tours à un tour de référence de ta catégorie. Tu vois où tu perds du temps, virage par virage, et pourquoi : freinage, vitesse à la corde, trajectoire, remise des gaz. Et en roulant, le coach te guide à la radio : point de freinage, corde, remise des gaz.</p>
-    <div class="chips"><span class="red">Le Mans Ultimate</span><span>Hypercar · LMP2 · GT3</span><span>Coach radio virage par virage</span><span>Sur ta tablette</span></div>
+    <div class="crumbs"><a data-page="accueil">Pit Box</a> › <b>Module 02</b> · Ingénieur performance</div>
+    <h1>Ingénieur <span>performance</span></h1>
+    <div class="sub">Où je perds <span>du temps</span></div>
+    <p class="lead">Chaque tour comparé au tour de référence de ta catégorie, virage par virage. Tu sais où tu perds du temps, et pourquoi. En roulant, ton ingénieur te le dit à la radio.</p>
+    <div class="chips"><span class="red">Le Mans Ultimate</span><span>Hypercar · LMP2 · GT3</span><span>À la radio, virage par virage</span><span>Mes séances</span></div>
   </div>
 </header>
 
@@ -105,7 +105,7 @@
     <div class="txt">
       <div class="kicker">À la radio</div>
       <h2>Un conseil <span>par tour</span></h2>
-      <p>Avec le module Spotter actif, ton ingénieur te donne après chaque tour le virage où tu perds le plus, et une seule consigne : celle qui compte. Au tour suivant, juste avant ce virage, il te rappelle la consigne en quelques mots : freine plus tard, serre la corde, remets les gaz plus tôt… Tu corriges sans quitter la piste des yeux.</p>
+      <p>Après chaque tour : le virage où tu perds le plus, et une seule consigne. Au tour suivant, juste avant ce virage, il te la rappelle. Tu corriges sans quitter la piste des yeux.</p>
     </div>
     <div class="radio">
       <div class="bubble"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><p>« La Source, tu perds 3 dixièmes. Freine plus tard. »<small>Après le tour · Spa-Francorchamps · GT3</small></p><button class="play" type="button" data-src="audio/training-radio-1.mp3?v=2" aria-label="Écouter l'exemple"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-stop" d="M7 7h10v10H7z"/></svg></button></div>
@@ -116,8 +116,26 @@
   </div>
 </section>
 
-<!-- ================= LA RÉFÉRENCE ================= -->
+<!-- ================= MES SÉANCES ================= -->
 <section class="tone-navy">
+  <div class="wrap feat">
+    <div class="txt">
+      <div class="kicker">Mes séances</div>
+      <h2>Toi <span>face à la référence</span></h2>
+      <p>Toutes tes séances, gardées. Ton tour en rouge, la référence en blanc : courbes, freinages et trajectoires superposés.</p>
+      <ul>
+        <li><span><b>Vitesse, gaz, frein, rapport</b> sur le même axe.</span></li>
+        <li><span><b>Ta séance face à une autre</b> : la tienne d'hier, ou celle d'un équipier.</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="cap"><img src="captures/telemetrie-courbes.jpg?v=20261120" alt="Mes séances : vitesse, accélérateur, frein, régime et rapport de deux tours superposés" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LA RÉFÉRENCE ================= -->
+<section class="tone-steel">
   <div class="wrap">
     <div class="kicker">Le tour de référence</div>
     <h2>Déjà prêt, <span>rien à préparer</span></h2>
@@ -125,10 +143,10 @@
     <div class="grid3">
       <div class="box"><span class="k">01</span><b>Fournie avec Pit Box</b><p>Les tours de référence des circuits de Le Mans Ultimate sont livrés avec le plugin, pour l'Hypercar, la LMP2 et la GT3.</p></div>
       <div class="box"><span class="k">02</span><b>Rapide mais atteignable</b><p>Chaque référence vient de l'IA réglée à 100 % : un rythme solide, mesuré sur de nombreux tours, pas un tour d'extraterrestre.</p></div>
-      <div class="box"><span class="k">03</span><b>Ta catégorie, toute seule</b><p>Coach Training reconnaît ta voiture et te compare à la référence de sa catégorie. Rien à choisir.</p></div>
+      <div class="box"><span class="k">03</span><b>Ta catégorie, toute seule</b><p>Ton ingénieur reconnaît ta voiture et te compare à la référence de sa catégorie. Rien à choisir.</p></div>
     </div>
     <div class="grid3">
-      <div class="box"><b>Choisis ta comparaison</b><p>La référence de l'IA, ton meilleur tour, ton tour idéal, ton tour précédent ou n'importe lequel de tes tours.</p></div>
+      <div class="box"><b>Choisis ta comparaison</b><p>Le tour de référence, ton meilleur tour, ton tour idéal, ton tour précédent ou n'importe lequel de tes tours.</p></div>
       <div class="box"><b>Tes tours gardés</b><p>Tes tours restent affichés après la séance, et même après un redémarrage de SimHub.</p></div>
       <div class="box"><b>Depuis ta tablette</b><p>La page s'ouvre aussi sur une tablette ou un téléphone du même Wi-Fi : tu la regardes entre deux relais.</p></div>
     </div>
@@ -136,7 +154,7 @@
 </section>
 
 <!-- ================= BON À SAVOIR ================= -->
-<section class="tone-steel">
+<section class="tone-navy">
   <div class="wrap">
     <div class="kicker">Bon à savoir</div>
     <h2>Avant <span>de rouler</span></h2>
@@ -144,10 +162,10 @@
       <table class="ref">
         <thead><tr><th>Point</th><th>Ce qu'il faut savoir</th></tr></thead>
         <tbody>
-          <tr><td>Jeu</td><td>Le Mans Ultimate uniquement : Coach Training lit la position et les commandes de toutes les voitures en direct.</td></tr>
-          <tr><td>Circuits</td><td>Pit Box Starter (gratuit) : Coach Training uniquement sur LMU, à Spa-Francorchamps. Pit Box Full (offert aux donateurs) : les 18 circuits de LMU, avec leurs virages nommés et leurs tours de référence.</td></tr>
-          <tr><td>Radio</td><td>Les conseils après chaque tour passent par le module Spotter : active-le aussi.</td></tr>
-          <tr><td>Offre</td><td>Pit Box Starter est gratuit et sans limite de durée. Pit Box Full est offert aux donateurs, dès un café, avec chaque nouvelle version en avant-première.</td></tr>
+          <tr><td>Jeu</td><td>Le Mans Ultimate uniquement.</td></tr>
+          <tr><td>Circuits</td><td>Pit Box Starter (gratuit) : à Spa-Francorchamps, avec Mes séances. Pit Box Full (offert aux donateurs dès un café) : les 18 circuits de LMU, avec leurs virages nommés et leurs tours de référence.</td></tr>
+          <tr><td>Radio</td><td>Ton ingénieur parle par la radio du Spotter : active-le aussi.</td></tr>
+          <tr><td>Offre</td><td>Pit Box Starter est gratuit et sans limite de durée. Pit Box Full est offert aux donateurs dès un café, avec chaque nouvelle version en avant-première (en développement, puis finale).</td></tr>
         </tbody>
       </table>
     </div>
@@ -159,11 +177,11 @@
   <div class="wrap">
     <div class="next">
       <div>
-        <div class="t">Ensuite : <span>la télémétrie</span></div>
-        <p>Pour comprendre en détail ce qui se passe dans un virage, ouvre ta séance dans Télémétrie.</p>
+        <div class="t">Ensuite : <span>l'ingénieur de course</span></div>
+        <p>Que régler sur la voiture.</p>
       </div>
       <div class="links">
-        <a class="btn" data-page="telemetrie">03 · Télémétrie →</a>
+        <a class="btn" data-page="ingenieur">03 · Ingénieur de course →</a>
         <a class="btn red" data-prfx="download" target="_top" href="#">Télécharger Pit Box</a>
       </div>
     </div>
@@ -176,6 +194,6 @@
 document.querySelectorAll('.bubble .play').forEach(function(b){b.addEventListener('click',function(){var same=(btn===b);stop();if(same)return;
 var a=new Audio(b.dataset.src);cur=a;btn=b;b.classList.add('on');a.addEventListener('ended',stop);a.play().catch(stop);});});})();
 </script>
-<script src="site.js?v=19"></script>
+<script src="site.js?v=30"></script>
 </body>
 </html>

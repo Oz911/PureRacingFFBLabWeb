@@ -18,6 +18,7 @@ window.PRFX = {
     training: '/training',
     telemetrie: '/telemetrie',
     ingenieur: '/ingenieur',
+    strategie: '/strategie',
     engine: '/engine-bass-shaker',
     motion: '/motion',
     'ffb-analyzer': '/ffb-analyzer',
