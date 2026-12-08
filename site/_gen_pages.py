@@ -2,7 +2,7 @@
 import html, sys
 OUT = sys.argv[1]
 # À augmenter quand site.css ou site.js changent : les navigateurs gardent l'ancien fichier 10 min.
-VERSION = '30'
+VERSION = '31'
 
 HEAD = '''<!doctype html>
 <html lang="fr">
@@ -100,10 +100,10 @@ def gallery(g, tone):
         cards += f'''<article class="dcard" id="{d['slug']}">
       <div class="dimg"><img src="img/dash/{d['img']}" alt="Dashboard {html.escape(d['name'])}" width="480" height="270" loading="lazy"></div>
       <div class="dbody">
-        <div class="dk">{d['kicker']}</div>
+        {'<span class="dfull">Pit Box Full version</span>' if d.get('full') else ''}<div class="dk">{d['kicker']}</div>
         <h3>{d['name']}</h3>
         <p>{d['desc']}</p>
-        <a class="btn red" href="{d['url']}" target="_top" rel="noopener">Télécharger</a>
+        <a class="btn red" href="{d['url']}" target="_top" rel="noopener">{d.get('btn', 'Télécharger')}</a>
       </div>
     </article>
 '''
@@ -310,14 +310,18 @@ dict(file='dash.html', num='08', name='Dash', title='Dash', img='dash.jpg',
   features=[
     dict(kicker='La galerie', h2='Choisis <span>ton style</span>', cap='dash.jpg', alt='Galerie Dash : PRD01, ST800, PRD Rallye et autres modèles',
       paras=["Dans Pit Box, les modèles sont rangés par style : tous, modernes ou classiques. Chaque carte mène au téléchargement, plus bas sur cette page."],
-      bullets=["<b>PRD01, PRD02</b> : complets, inspirés des écrans de course.",
+      bullets=["<b>PRD PIT BOX</b> : le dashboard de Pit Box, avec la stratégie et l'arrêt aux stands, réservé à Pit Box Full.",
+               "<b>PRD01, PRD02</b> : complets, inspirés des écrans de course.",
                "<b>ST800, Analog Dash</b> : instruments classiques à aiguilles.",
                "<b>PRD Rallye, PRD RS01</b> : l'essentiel, lisible d'un coup d'œil.",
                "<b>Drapeaux et rivaux</b> : selon le modèle, les drapeaux et les écarts avec les voitures autour de toi."]),
   ],
   gallery=dict(kicker='Les dashboards', h2='Télécharge <span>ton modèle</span>',
-    lead="Six modèles, gratuits. Télécharge le fichier .simhubdash, puis double-clique dessus : SimHub l'installe.",
+    lead="Six modèles gratuits : télécharge le fichier .simhubdash, puis double-clique dessus, SimHub l'installe. Et le dashboard de Pit Box, offert avec Pit Box Full, s'installe d'un clic depuis le plugin.",
     items=[
+      dict(slug='prd-pit-box', name='PRD PIT BOX', kicker='Modern · Pit Box', img='prd-pit-box.png', full=True,
+           url='https://buymeacoffee.com/speedcaradh/e/600476', btn='Obtenir Pit Box Full',
+           desc="Le dashboard de Pit Box : course, performance, ingénieur et stratégie, et l'arrêt aux stands en direct. Toutes les infos que te donnent tes ingénieurs à la radio, sous les yeux. Offert aux donateurs avec Pit Box Full, à installer depuis la page Tableaux de bord du plugin."),
       dict(slug='prd01', name='PRD01', kicker='Modern · GT', img='prd01.png', url='https://pureracing-fx.odoo.com/web/content/1723?unique=76448d17c0d5100cb995ca558174c2e2afaffe02&download=true',
            desc="Inspiré du tableau de bord SPC d'iRacing, enrichi de nombreuses fonctions : G-mètre, données de télémétrie, classement et bien d'autres."),
       dict(slug='st800', name='ST800', kicker='Classic · Open Wheel', img='st800.png', url='https://pureracing-fx.odoo.com/web/content/1724?unique=b0700aaa3c8d2d7c6a71441eabea7dd0e2633340&download=true',
