@@ -338,7 +338,7 @@ dict(file='dash.html', num='08', name='Dash', title='Dash', img='dash.jpg',
     paras=["Ce que ton ingénieur et ton Pit Crew te disent à la radio, tu le retrouves sous les yeux. Cinq écrans qui se succèdent tout seuls : au démarrage, en piste, aux stands.",
            "Démarrage et Course fonctionnent avec tous les jeux. Performance, Ingénieur et Pit Crew sont faits pour Le Mans Ultimate."],
     get="Inclus dans Pit Box Full, offert aux donateurs. Il s'installe d'un clic depuis la page Tableaux de bord du plugin.",
-    url='https://buymeacoffee.com/speedcaradh/e/600476', btn='Obtenir Pit Box Full',
+    url='https://buymeacoffee.com/speedcaradh', btn='Obtenir Pit Box Full',
     main=dict(name='Course', img='course.jpg', tag='Tous les jeux',
       desc="Rapport, delta, pneus zone par zone, essence et objectif de consommation, et les messages de ton ingénieur. Tout ce qu'il faut en piste, d'un coup d'œil."),
     screens=[
