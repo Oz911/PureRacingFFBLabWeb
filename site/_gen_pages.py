@@ -2,7 +2,7 @@
 import html, sys
 OUT = sys.argv[1]
 # À augmenter quand site.css ou site.js changent : les navigateurs gardent l'ancien fichier 10 min.
-VERSION = '33'
+VERSION = '34'
 
 HEAD = '''<!doctype html>
 <html lang="fr">
@@ -337,7 +337,7 @@ dict(file='dash.html', num='08', name='Dash', title='Dash', img='dash.jpg',
   showcase=dict(kicker='Le dashboard de Pit Box', h2='PRD PIT BOX <span>complète ton écurie</span>',
     paras=["Ce que ton ingénieur et ton Pit Crew te disent à la radio, tu le retrouves sous les yeux. Cinq écrans qui se succèdent tout seuls : au démarrage, en piste, aux stands.",
            "Démarrage et Course fonctionnent avec tous les jeux. Performance, Ingénieur et Pit Crew sont faits pour Le Mans Ultimate."],
-    get="Inclus dans Pit Box Full, offert aux donateurs. Il s'installe d'un clic depuis la page Tableaux de bord du plugin.",
+    get="Inclus dans Pit Box Full, offert aux donateurs. Dans le plugin, la page Dash le télécharge et l'installe d'un clic, sans repasser par ce site.",
     url='https://buymeacoffee.com/speedcaradh', btn='Obtenir Pit Box Full',
     main=dict(name='Course', img='course.jpg', tag='Tous les jeux',
       desc="Rapport, delta, pneus zone par zone, essence et objectif de consommation, et les messages de ton ingénieur. Tout ce qu'il faut en piste, d'un coup d'œil."),
@@ -351,14 +351,8 @@ dict(file='dash.html', num='08', name='Dash', title='Dash', img='dash.jpg',
       dict(name='Pit Crew', img='pit-crew.jpg', tag='LMU',
         desc="Dans la voie des stands : l'arrêt en cours étape par étape, le chrono, et ta position à la sortie."),
     ]),
+  # Plus de galerie dans le plugin (Pat, 9/12) : la page Dash n'y présente que PRD PIT BOX ; les autres modèles sont ici.
   features=[
-    dict(kicker='La galerie', h2='Choisis <span>ton style</span>', cap='dash.jpg', alt='Galerie Dash : PRD01, ST800, PRD Rallye et autres modèles',
-      paras=["Dans Pit Box, les modèles sont rangés par style : tous, modernes ou classiques. Chaque carte mène au téléchargement, plus bas sur cette page."],
-      bullets=["<b>PRD PIT BOX</b> : le dashboard de Pit Box, présenté en haut de cette page, réservé à Pit Box Full.",
-               "<b>PRD01, PRD02</b> : complets, inspirés des écrans de course.",
-               "<b>ST800, Analog Dash</b> : instruments classiques à aiguilles.",
-               "<b>PRD Rallye, PRD RS01</b> : l'essentiel, lisible d'un coup d'œil.",
-               "<b>Drapeaux et rivaux</b> : selon le modèle, les drapeaux et les écarts avec les voitures autour de toi."]),
   ],
   gallery=dict(kicker='Les dashboards', h2='Télécharge <span>ton modèle</span>',
     lead="Six modèles gratuits : télécharge le fichier .simhubdash, puis double-clique dessus, SimHub l'installe.",
@@ -376,7 +370,8 @@ dict(file='dash.html', num='08', name='Dash', title='Dash', img='dash.jpg',
       dict(slug='prd-rs01', name='PRD RS01', kicker='Modern · GT', img='prd-rs01.png', url='https://pureracing-fx.odoo.com/web/content/1726?unique=c94affe3b9be0ad82ece835b69dd6513fbe464bb&download=true',
            desc="L'esprit de l'instrumentation d'origine de la Renault Sport RS01, avec un affichage numérique lisible d'un coup d'œil."),
     ]),
-  table=[("Installation", "Télécharge le modèle, puis double-clique dessus : SimHub l'ajoute à tes tableaux de bord."),
+  table=[("PRD PIT BOX", "Pit Box Full : dans le plugin, page Dash, bouton « Télécharger et installer »."),
+         ("Autres modèles", "Télécharge le modèle sur cette page, puis double-clique dessus : SimHub l'ajoute à tes tableaux de bord."),
          ("Écrans", "Un écran de PC, un écran secondaire, une tablette ou un écran de volant reconnu par SimHub.")],
   next=dict(t='Retour <span>à Pit Box</span>', p="Les huit modules, la vidéo et l'installation.", page='accueil', label='Accueil')),
 ]
