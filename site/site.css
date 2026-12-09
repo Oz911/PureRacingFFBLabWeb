@@ -456,3 +456,24 @@ table.ref td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
 .ba-shot .vplay-btn .disc{width:60px;height:60px;box-shadow:0 0 0 7px rgba(253,20,36,.22)}
 .ba-shot .vplay-btn .txt b{font-size:24px}.ba-shot .vplay-btn .txt small{font-size:12px}
 @media (max-width:760px){.ba{grid-template-columns:minmax(0,1fr)}}
+
+/* Vitrine PRD PIT BOX (dash.html, 9/12) : bande sombre aux couleurs du dashboard, même en thème clair. */
+.pbx-show{background:#070E2A;color:#FCFDFD;padding-block:72px;border-block:1px solid #1B2546}
+.pbx-show .kicker{color:#FD1424}
+.pbx-show h2{color:#FCFDFD}
+.pbx-show h2 span{color:#FD1424}
+.pbx-top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px;align-items:start;margin-top:28px}
+.pbx-main,.pbx-shot{margin:0;background:#101A3C;border:1px solid #33405F;border-radius:14px;overflow:hidden}
+.pbx-main img,.pbx-shot img{display:block;width:100%;height:auto}
+.pbx-show figcaption{padding:14px 18px 18px}
+.pbx-show figcaption b{font:700 20px/1.1 var(--title);text-transform:uppercase;letter-spacing:.04em}
+.pbx-show figcaption p{margin:8px 0 0;color:#AEB7C7;font-size:15px;line-height:1.55}
+.pbx-tag{display:inline-block;margin-left:10px;padding:3px 9px;border-radius:999px;border:1px solid #33405F;color:#AEB7C7;font:700 11px/1 var(--title);letter-spacing:.1em;text-transform:uppercase;vertical-align:3px}
+.pbx-txt p{color:#D8DEEA;font-size:17px;line-height:1.65;margin:0 0 16px}
+.pbx-get{margin-top:8px;padding:20px;border:1px solid #33405F;border-radius:14px;background:#101A3C;display:flex;flex-direction:column;gap:12px}
+.pbx-get p{margin:0;font-size:15px;color:#AEB7C7}
+.pbx-get .btn{align-self:flex-start}
+.pbx-show .dfull{color:#7FE0B4;background:rgba(57,201,138,.12);border-color:rgba(57,201,138,.55)}
+.pbx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+@media (max-width:1100px){.pbx-top{grid-template-columns:1fr}.pbx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.pbx-grid{grid-template-columns:1fr}.pbx-show{padding-block:48px}}
