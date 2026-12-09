@@ -86,8 +86,12 @@ h2 span,h1 span{color:var(--accent)}
 .flow span{color:var(--dim);font-size:13.5px}
 .flow i{font:700 12px var(--title);color:var(--accent);letter-spacing:.2em;font-style:normal}
 .group{margin-top:38px}
-.group h3{font-size:20px;letter-spacing:.12em;color:var(--dim);display:flex;align-items:center;gap:14px}
-.group h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.group h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin:0 0 18px;padding-left:14px;border-left:4px solid var(--accent)}
+.group h3 .gt{font-size:28px;letter-spacing:.06em;color:var(--accent)}
+.group h3.g2{border-left-color:var(--guide)}
+.group h3.g2 .gt{color:var(--guide)}
+.group h3 small{font:500 15px/1.4 var(--body,inherit);letter-spacing:0;text-transform:none;color:var(--dim)}
+.group+.group{margin-top:56px}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
 .card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;transition:border-color .15s,transform .15s;min-width:0}
 .card:hover{border-color:#525968;transform:translateY(-2px)}
