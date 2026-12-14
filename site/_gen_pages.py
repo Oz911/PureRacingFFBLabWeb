@@ -48,7 +48,7 @@ def feature(f, i):
         right = '<div class="radio">' + ''.join(f'<div class="bubble">{MIC}<p>« {q} »<small>{s}</small></p></div>' for q, s in f['radio']) + '</div>'
     else:
         note = f'<p class="capnote">{f["note"]}</p>' if f.get('note') else ''
-        right = f'<div><div class="cap"><img src="captures/{f["cap"]}?v=20261214" alt="{html.escape(f["alt"])}" loading="lazy"></div>{note}</div>'
+        right = f'<div><div class="cap"><img src="captures/{f["cap"]}?v=20261214b" alt="{html.escape(f["alt"])}" loading="lazy"></div>{note}</div>'
     idattr = f' id="{f["id"]}"' if f.get('id') else ''
     return f'''<section class="{tone}"{idattr}>
   <div class="wrap feat{rev}">

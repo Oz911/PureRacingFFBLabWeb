@@ -21,17 +21,152 @@
     <div class="crumbs"><a data-page="accueil">Pit Box</a> › <b>Module 02</b> · Ingénieur performance</div>
     <h1>Ingénieur <span>performance</span></h1>
     <div class="sub">Où je perds <span>du temps</span></div>
-    <p class="lead">Chaque tour comparé au tour de référence de ta catégorie, virage par virage. Tu sais où tu perds du temps, et pourquoi. En roulant, ton ingénieur te le dit à la radio.</p>
-    <div class="chips"><span class="red">Le Mans Ultimate</span><span>Hypercar · LMP2 · GT3</span><span>À la radio, virage par virage</span><span>Mes séances</span></div>
+    <p class="lead">Après chaque séance, ton meilleur tour face au tour de référence de ta catégorie : où tu perds du temps, virage par virage, et pourquoi. En roulant, ton coach te le dit à la radio.</p>
+    <div class="chips"><span class="red">Le Mans Ultimate</span><span>Hypercar · LMP2 · GT3</span><span>Bilan, chronos, trajectoires</span><span>Coach à la radio</span></div>
   </div>
 </header>
 
 
-<!-- ================= LA PAGE ================= -->
+<!-- ================= 1. ANALYSE DE MON MEILLEUR TOUR (ordre des onglets du plugin) ================= -->
+<section class="tone-black" id="analyse">
+  <div class="wrap">
+    <div class="kicker">Analyse de mon meilleur tour</div>
+    <h2>Après la séance, <span>tout est prêt</span></h2>
+    <p class="lead">Tu sors de la voiture : ta dernière séance est déjà ouverte, ton meilleur tour face au tour de référence de ta catégorie. Six onglets, du plus général au plus précis, et tes séances.</p>
+  </div>
+</section>
+<section class="tone-steel" id="bilan">
+  <div class="wrap feat">
+    <div class="txt">
+      <div class="kicker">01 · Bilan</div>
+      <h2>Ta séance <span>en un coup d'œil</span></h2>
+      <p>Tout ce qu'il faut savoir avant de repartir, sur un seul écran.</p>
+      <ul>
+        <li><span><b>La séance</b> : circuit, date, météo, température de l'air et de la piste.</span></li>
+        <li><span><b>Ta voiture</b> avec le logo de sa marque, et <b>ton volant</b>, repris dans les autres onglets.</span></li>
+        <li><span><b>Ton meilleur tour, le temps de référence et l'écart</b>.</span></li>
+        <li><span><b>La carte du circuit</b>, virages numérotés, en rouge ceux où tu perds le plus.</span></li>
+        <li><span><b>La synthèse</b> : les virages qui te coûtent le plus, la cause en une phrase, et un bouton pour aller les revoir.</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="cap"><img src="captures/perf-bilan.jpg?v=20261214b" alt="Bilan de la séance : circuit, météo, voiture, volant, chronos, carte et virages qui coûtent le plus" loading="lazy"></div>
+      <p class="capnote">Watkins Glen en LMP2 : 2,68 s à aller chercher, dont 0,78 s au virage 11.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tone-navy" id="chronos">
+  <div class="wrap feat rev">
+    <div class="txt">
+      <div class="kicker">02 · Chronos</div>
+      <h2>Où part <span>chaque dixième</span></h2>
+      <p>Tous tes tours dans un tableau, virage par virage. Ce sont les mêmes virages, avec les mêmes noms, que ceux du coach : additionnés, tes écarts font exactement ton écart sur le tour.</p>
+      <ul>
+        <li><span><b>Ton tour idéal</b> : tes meilleurs virages mis bout à bout.</span></li>
+        <li><span><b>Ton meilleur tour glissant</b>, même à cheval sur la ligne.</span></li>
+        <li><span><b>Gains et pertes</b> face à la référence, en vert et en rouge.</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="cap"><img src="captures/perf-chronos.jpg?v=20261214b" alt="Chronos : temps par virage de chaque tour, tour idéal, référence et écarts" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="tone-steel" id="trajectoires">
+  <div class="wrap feat">
+    <div class="txt">
+      <div class="kicker">03 · Trajectoires</div>
+      <h2>Ton tour <span>rejoué face à l'IA</span></h2>
+      <p>Le vrai tracé du circuit vu du dessus, avec ses vibreurs. Ta voiture et celle de la référence roulent côte à côte, au ralenti si tu veux.</p>
+      <ul>
+        <li><span><b>Un conseil par virage</b> : entrée, corde, sortie, et ce que tu gagnes à corriger.</span></li>
+        <li><span><b>Ton poste de pilotage</b> : volant, pédales, rapport et vitesse, face à ceux de l'IA.</span></li>
+        <li><span><b>Les courbes du tour</b> sous la vue, qui défilent avec elle.</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="cap"><img src="captures/perf-trajectoires.jpg?v=20261214b" alt="Trajectoires : vue de dessus au virage 8, conseil d'entrée, de corde et de sortie, volant et pédales" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="tone-navy" id="pilotage">
+  <div class="wrap feat rev">
+    <div class="txt">
+      <div class="kicker">04 · Pilotage</div>
+      <h2>Tes commandes, <span>courbe par courbe</span></h2>
+      <p>Vitesse, écart, accélérateur, frein, régime, rapport et volant, superposés sur tout le tour. À côté, la carte colorée par phase : freinage, entre-deux, plein gaz. Tu déplaces le curseur, la carte suit.</p>
+    </div>
+    <div>
+      <div class="cap"><img src="captures/perf-pilotage.jpg?v=20261214b" alt="Pilotage : courbes de vitesse, pédales, régime, rapport et volant, carte colorée par phase" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="tone-steel" id="freinage">
+  <div class="wrap feat">
+    <div class="txt">
+      <div class="kicker">05 · Freinage</div>
+      <h2>Chaque freinage, <span>au mètre près</span></h2>
+      <p>Toutes les zones de freinage du tour, face à celles de la référence.</p>
+      <ul>
+        <li><span><b>Le point de freinage</b>, la vitesse d'entrée et la vitesse mini.</span></li>
+        <li><span><b>La pression maxi</b> et la façon de relâcher.</span></li>
+        <li><span><b>Blocages et patinage</b> roue par roue, et la température des freins.</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="cap"><img src="captures/perf-freinage.jpg?v=20261214b" alt="Freinage : zones de freinage face à la référence, adhérence et freins par roue" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="tone-navy" id="detail">
+  <div class="wrap feat rev">
+    <div class="txt">
+      <div class="kicker">06 · Vue détaillée</div>
+      <h2>Le tour <span>sur une seule carte</span></h2>
+      <p>La carte du tour en grand, colorée par phase, par vitesse ou par gain et perte. À chaque virage, ta vitesse mini et ton rapport face à ceux de la référence.</p>
+    </div>
+    <div>
+      <div class="cap"><img src="captures/perf-detail.jpg?v=20261214b" alt="Vue détaillée : carte du tour avec vitesse mini et rapport à chaque virage" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="tone-steel" id="seances">
+  <div class="wrap feat">
+    <div class="txt">
+      <div class="kicker">Mes séances</div>
+      <h2>Toutes tes séances, <span>bien rangées</span></h2>
+      <p>Chaque séance roulée est gardée, avec sa date, son circuit, ta voiture et ton meilleur tour.</p>
+      <ul>
+        <li><span><b>Des filtres</b> par circuit, catégorie, pilote, date ou chrono.</span></li>
+        <li><span><b>Compare</b> avec la référence, ton meilleur tour ici, une autre de tes séances de la même catégorie, ou celle d'un équipier.</span></li>
+        <li><span><b>Importe</b> la séance d'un équipier en un clic.</span></li>
+        <li><span><b>L'espace occupé</b> par la télémétrie, circuit par circuit, et les anciennes séances à libérer.</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="cap"><img src="captures/perf-seances.jpg?v=20261214b" alt="Mes séances : dossiers, espace occupé, filtres et liste des séances" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. COMPARER MES TOURS : LE COACH EN ROULANT ================= -->
+<section class="tone-black" id="coach">
+  <div class="wrap">
+    <div class="kicker">Comparer mes tours</div>
+    <h2>En roulant, <span>ton coach</span></h2>
+    <p class="lead">Pendant la séance, chaque tour est comparé à la référence dès que tu passes la ligne, et ton coach te parle à la radio.</p>
+  </div>
+</section>
 <section class="tone-steel">
   <div class="wrap feat">
     <div class="txt">
-      <div class="kicker">Après chaque tour</div>
+      <div class="kicker">Tour par tour</div>
       <h2>Où tu perds <span>du temps</span></h2>
       <p>Dès que tu passes la ligne, la page se met à jour : ton tour, ton meilleur tour, ton tour idéal (tes meilleurs segments mis bout à bout) et le tour de référence.</p>
       <ul>
@@ -112,96 +247,6 @@
       <div class="bubble"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><p>« Serre la corde. »<small>Au tour suivant, avant Pouhon</small></p><button class="play" type="button" data-src="audio/training-radio-2.mp3?v=2" aria-label="Écouter l'exemple"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-stop" d="M7 7h10v10H7z"/></svg></button></div>
       <div class="bubble"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><p>« Remets les gaz plus tôt. »<small>Au tour suivant, avant Bruxelles</small></p><button class="play" type="button" data-src="audio/training-radio-3.mp3?v=2" aria-label="Écouter l'exemple"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-stop" d="M7 7h10v10H7z"/></svg></button></div>
       <div class="bubble"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><p>« Attends la corde. »<small>Au tour suivant, avant l'Arrêt de bus</small></p><button class="play" type="button" data-src="audio/training-radio-4.mp3?v=2" aria-label="Écouter l'exemple"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-stop" d="M7 7h10v10H7z"/></svg></button></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= APRÈS LA SÉANCE (pages Performance, 14/12) ================= -->
-<section class="tone-navy" id="bilan">
-  <div class="wrap feat rev">
-    <div class="txt">
-      <div class="kicker">Après la séance</div>
-      <h2>Ta séance, <span>en un coup d'œil</span></h2>
-      <p>Dès que tu sors de la voiture, ta dernière séance s'ouvre toute seule, comparée au tour de référence de ta catégorie.</p>
-      <ul>
-        <li><span><b>Ton meilleur tour, la référence et l'écart</b>, au millième.</span></li>
-        <li><span><b>La carte du circuit</b> avec ses virages numérotés, et en rouge ceux où tu perds le plus.</span></li>
-        <li><span><b>Les virages qui coûtent le plus</b>, avec la cause en une phrase : freinage trop tôt, corde trop lente, sortie qui se paie jusqu'au virage suivant.</span></li>
-        <li><span><b>Les conditions</b> : météo, température de l'air et de la piste, ta voiture avec le logo de sa marque.</span></li>
-      </ul>
-    </div>
-    <div>
-      <div class="cap"><img src="captures/perf-bilan.jpg?v=20261214" alt="Bilan de la séance à Watkins Glen : carte, chronos, écart et virages qui coûtent le plus" loading="lazy"></div>
-      <p class="capnote">Watkins Glen en LMP2 : 2,68 s à aller chercher, dont 0,78 s au virage 11.</p>
-    </div>
-  </div>
-</section>
-
-<section class="tone-steel" id="chronos">
-  <div class="wrap feat">
-    <div class="txt">
-      <div class="kicker">Chronos</div>
-      <h2>Chaque tour, <span>virage par virage</span></h2>
-      <p>Tous tes tours dans un tableau, découpés comme le coach découpe le circuit : les mêmes virages, avec les mêmes noms. Additionnés, tes écarts par virage font exactement ton écart sur le tour.</p>
-      <ul>
-        <li><span><b>Ton tour idéal</b> : tes meilleurs virages mis bout à bout.</span></li>
-        <li><span><b>Ton meilleur tour glissant</b>, même s'il chevauche la ligne.</span></li>
-        <li><span><b>Gains et pertes</b> sur la référence, en vert et en rouge.</span></li>
-      </ul>
-    </div>
-    <div>
-      <div class="cap"><img src="captures/perf-chronos.jpg?v=20261214" alt="Chronos : temps par virage de chaque tour, tour idéal, référence et écarts" loading="lazy"></div>
-    </div>
-  </div>
-</section>
-
-<section class="tone-navy" id="trajectoires">
-  <div class="wrap feat rev">
-    <div class="txt">
-      <div class="kicker">Trajectoires</div>
-      <h2>Ton tour <span>rejoué face à l'IA</span></h2>
-      <p>Le vrai tracé du circuit, vu du dessus, avec ses vibreurs. Ta voiture et celle de la référence roulent ensemble, à la vitesse que tu choisis.</p>
-      <ul>
-        <li><span><b>Un conseil par virage</b> : entrée, corde et sortie, avec ce que tu gagnes à corriger.</span></li>
-        <li><span><b>Ton poste de pilotage</b> : volant, pédales, rapport et vitesse, face à ceux de l'IA.</span></li>
-        <li><span><b>Un clic sur un virage</b> du Bilan, et la vue s'y place.</span></li>
-      </ul>
-    </div>
-    <div>
-      <div class="cap"><img src="captures/perf-trajectoires.jpg?v=20261214" alt="Trajectoires : vue de dessus au virage 8, conseil d'entrée, de corde et de sortie, volant et pédales" loading="lazy"></div>
-    </div>
-  </div>
-</section>
-
-<section class="tone-steel" id="pilotage">
-  <div class="wrap feat">
-    <div class="txt">
-      <div class="kicker">Pilotage</div>
-      <h2>Tes commandes, <span>courbe par courbe</span></h2>
-      <p>Vitesse, écart, accélérateur, frein, régime, rapport et volant superposés sur tout le tour, avec la carte du circuit colorée par phase : freinage, entre-deux, plein gaz. Tu fais glisser le curseur, la carte suit.</p>
-    </div>
-    <div>
-      <div class="cap"><img src="captures/perf-pilotage.jpg?v=20261214" alt="Pilotage : courbes de vitesse, pédales, régime, rapport et volant, carte colorée par phase" loading="lazy"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= MES SÉANCES ================= -->
-<section class="tone-navy">
-  <div class="wrap feat">
-    <div class="txt">
-      <div class="kicker">Mes séances</div>
-      <h2>Toutes tes séances, <span>bien rangées</span></h2>
-      <p>Chaque séance roulée est gardée, avec sa date, son circuit, ta voiture et ton meilleur tour.</p>
-      <ul>
-        <li><span><b>Filtres</b> par circuit, catégorie, pilote, date ou chrono.</span></li>
-        <li><span><b>Compare</b> avec la référence, ton meilleur tour ici, une autre de tes séances de la même catégorie, ou celle d'un équipier.</span></li>
-        <li><span><b>Importe</b> la séance d'un équipier en un clic.</span></li>
-        <li><span><b>L'espace occupé</b> par la télémétrie, circuit par circuit, et les anciennes séances à libérer.</span></li>
-      </ul>
-    </div>
-    <div>
-      <div class="cap"><img src="captures/perf-seances.jpg?v=20261214" alt="Mes séances : dossiers, espace occupé, filtres et liste des séances" loading="lazy"></div>
     </div>
   </div>
 </section>
