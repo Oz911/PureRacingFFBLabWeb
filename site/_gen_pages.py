@@ -2,7 +2,7 @@
 import html, sys
 OUT = sys.argv[1]
 # À augmenter quand site.css ou site.js changent : les navigateurs gardent l'ancien fichier 10 min.
-VERSION = '34'
+VERSION = '35'
 
 HEAD = '''<!doctype html>
 <html lang="fr">
@@ -48,7 +48,7 @@ def feature(f, i):
         right = '<div class="radio">' + ''.join(f'<div class="bubble">{MIC}<p>« {q} »<small>{s}</small></p></div>' for q, s in f['radio']) + '</div>'
     else:
         note = f'<p class="capnote">{f["note"]}</p>' if f.get('note') else ''
-        right = f'<div><div class="cap"><img src="captures/{f["cap"]}?v=20261120" alt="{html.escape(f["alt"])}" loading="lazy"></div>{note}</div>'
+        right = f'<div><div class="cap"><img src="captures/{f["cap"]}?v=20261214" alt="{html.escape(f["alt"])}" loading="lazy"></div>{note}</div>'
     idattr = f' id="{f["id"]}"' if f.get('id') else ''
     return f'''<section class="{tone}"{idattr}>
   <div class="wrap feat{rev}">
@@ -203,33 +203,41 @@ dict(file='spotter.html', num='01', name='Spotter', title='Spotter', img='spotte
   table=[("Jeu", "Le Mans Ultimate uniquement."),
          ("Micro", "N'importe quel micro ou casque reconnu par Windows."),
          ("Voix", "Près de 900 phrases enregistrées en français."),
-         ("Offre", "Pit Box Starter (gratuit) : le Spotter et les trois ingénieurs à Spa-Francorchamps. Pit Box Full (offert aux donateurs dès un café) : les 18 circuits de LMU, et chaque nouvelle version en avant-première.")],
+         ("Offre", "Pit Box Starter (gratuit) : le Spotter et les trois ingénieurs à Spa-Francorchamps. Pit Box Full (offert aux donateurs dès un café) : les 20 circuits de LMU, et chaque nouvelle version en avant-première.")],
   next=dict(t='Ensuite : <span>l\'ingénieur performance</span>', p="Où tu perds du temps, virage par virage.", page='training', label='02 · Ingénieur performance')),
 
 # ------------------------------------------------------------------ INGÉNIEUR DE COURSE
 dict(file='ingenieur.html', num='03', name='Ingénieur de course', title='Ingénieur de course', img='ingenieur.jpg',
   h1='Ingénieur <span>de course</span>',
-  desc="Ingénieur de course, module de Pit Box pour Le Mans Ultimate : ce que la voiture a fait en piste et les réglages du setup à essayer.",
+  desc="Ingénieur de course, module de Pit Box pour Le Mans Ultimate : ta dernière séance vue par l'ingénieur, ton setup en couleur et les réglages à essayer.",
   sub='Que régler <span>sur la voiture</span>',
-  lead="Entre deux séances, au garage. Ton ingénieur lit ce que la voiture a fait en piste, écoute ton ressenti, et te propose trois réglages au plus, chiffrés.",
-  chips=['Le Mans Ultimate', 'Pneus, freins, moteur, assiette', '3 réglages au plus', 'Sur ta tablette'],
+  lead="Entre deux relais, au garage. Ton ingénieur lit ce que la voiture a fait en piste, croise avec ce que tu lui as dit à la radio, et te propose un réglage à la fois, chiffré au cran près.",
+  chips=['Le Mans Ultimate', 'Ton ressenti + la télémétrie', 'Un réglage à la fois', 'Sur ta tablette'],
   features=[
-    dict(kicker='La voiture', h2='Ce qu\'elle a fait <span>en piste</span>', cap='ingenieur.jpg', alt="Ingénieur de course : pneus, freins, moteur et assiette",
-      bullets=["<b>Pneus</b> : températures et pressions, roue par roue, comme sur le HUD du jeu.",
+    dict(kicker='Ta dernière séance', h2='Ton setup, <span>en couleur</span>', cap='inge-accueil.jpg', alt="Accueil de l'ingénieur de course : la voiture vue de dessus, chaque réglage en couleur et les réglages proposés",
+      paras=["Ta voiture vue de dessus, chaque réglage à sa place avec sa position (« 7 sur 9 ») : vert c'est bon, orange à surveiller, rouge à changer."],
+      bullets=["<b>Les conditions</b> de la séance : météo, état de la piste, ta voiture et sa marque, l'essence.",
+               "<b>Les pneus</b> roue par roue : température, pression, carrossage.",
+               "<b>Ce qu'il propose</b> : un réglage de comportement à la fois, plus les grilles et écopes qui ne changent que les températures. Chaque proposition dit d'où elle vient : ton ressenti ou un décrochage, et à quel point il en est sûr (confirmé, probable, à vérifier)."]),
+    dict(kicker='Ton ressenti', h2='Ta radio, <span>vérifiée par la télémétrie</span>', cap='inge-setup.jpg', alt='Setup détaillé et points détectés : ressenti à la radio croisé avec la télémétrie',
+      paras=["Dis « sous-virage » ou « survirage » à la radio en roulant : le repère est posé à cet endroit du circuit. L'ingénieur regarde la télémétrie au même endroit et cherche la cause, avant de proposer un réglage."],
+      bullets=["<b>Croisé, pas l'un ou l'autre</b> : si la télémétrie montre l'inverse de ton ressenti, il te dit de vérifier ton pilotage avant de toucher au setup.",
+               "<b>Ce que tu n'as pas dit</b> : un arrière qui décroche ou un avant qui glisse, repérés tout seuls dans la télémétrie.",
+               "<b>Ton setup complet</b> à côté, les réglages concernés en couleur."]),
+    dict(kicker='Pneus, freins, suspensions', h2='Le détail, <span>roue par roue</span>', cap='inge-pneus.jpg', alt='Pneumatiques : températures et pressions roue par roue, évolution sur la séance',
+      bullets=["<b>Pneus</b> : intérieur, centre, extérieur et pressions, comme sur le HUD du jeu, tour par tour.",
                "<b>Freins</b> : écopes trop ouvertes ou trop fermées, blocages.",
                "<b>Moteur</b> : eau, huile, grilles de radiateur.",
-               "<b>Assiette et aéro</b> : hauteurs, talonnage, appui."]),
-    dict(kicker='Le setup', h2='Trois réglages, <span>pas un de plus</span>', cap='inge-setup.jpg', alt='Fiche du setup : les réglages concernés en couleur',
-      paras=["Chaque réglage avec sa raison, la valeur actuelle et la valeur proposée. Ton setup complet à côté, les réglages concernés en couleur."]),
+               "<b>Suspensions et assiette</b> : hauteurs, talonnage, débattement."]),
   ],
   boxes=dict(kicker='Au garage', h2='Un pas <span>à la fois</span>',
     groups=[[('01', 'Tu ressens', "Sous-virage, survirage, blocage : dis-le à la radio en roulant, le repère se pose sur la carte."),
-             ('02', 'Il propose', "Le réglage qui répond le mieux à ton ressenti et à ce qu'a fait la voiture."),
+             ('02', 'Il propose', "Le réglage qui répond à ton ressenti et à ce qu'a fait la voiture, avec le cran exact à viser."),
              ('03', 'Tu compares', "Un relais, puis avant / après : tu gardes ou tu annules.")]]),
-  table=[("Jeu", "Le Mans Ultimate uniquement : le setup est lu dans les fichiers de la séance."),
+  table=[("Jeu", "Le Mans Ultimate uniquement : le setup est relevé dans le garage du jeu pendant que tu roules."),
          ("Séances", "Les mêmes séances que l'ingénieur performance : rien à recharger."),
          ("Conseils", "Des pistes à essayer en piste : ton ressenti a le dernier mot."),
-         ("Offre", "Pit Box Starter (gratuit) : à Spa-Francorchamps. Pit Box Full (offert aux donateurs dès un café) : les 18 circuits de LMU, et chaque nouvelle version en avant-première.")],
+         ("Offre", "Pit Box Starter (gratuit) : à Spa-Francorchamps. Pit Box Full (offert aux donateurs dès un café) : les 20 circuits de LMU, et chaque nouvelle version en avant-première.")],
   next=dict(t='Ensuite : <span>l\'ingénieur stratégie</span>', p="Quand s'arrêter, et avec quoi.", page='strategie', label='04 · Ingénieur stratégie')),
 
 # ------------------------------------------------------------------ INGÉNIEUR STRATÉGIE
@@ -251,7 +259,7 @@ dict(file='strategie.html', num='04', name='Ingénieur stratégie', title='Ingé
   table=[("État", "En cours de développement : le Pit Crew à la voix est déjà dans Pit Box, le plan de course arrive."),
          ("Jeu", "Le Mans Ultimate uniquement : le menu des stands est réglé directement dans le jeu."),
          ("Essence", "Ce que tu demandes est exactement ce qui est ajouté à l'arrêt."),
-         ("Offre", "Pit Box Starter (gratuit) : à Spa-Francorchamps. Pit Box Full (offert aux donateurs dès un café) : les 18 circuits de LMU, et chaque nouvelle version en avant-première.")],
+         ("Offre", "Pit Box Starter (gratuit) : à Spa-Francorchamps. Pit Box Full (offert aux donateurs dès un café) : les 20 circuits de LMU, et chaque nouvelle version en avant-première.")],
   next=dict(t='Ensuite : <span>Motion</span>', p="Côté matériel : les mouvements de ta voiture à l'écran ou sur ta plateforme.", page='motion', label='05 · Motion')),
 
 # ------------------------------------------------------------------ ENGINE
