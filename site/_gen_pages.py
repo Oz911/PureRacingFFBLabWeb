@@ -3,6 +3,8 @@ import html, sys
 OUT = sys.argv[1]
 # À augmenter quand site.css ou site.js changent : les navigateurs gardent l'ancien fichier 10 min.
 VERSION = '35'
+# Captures refaites : nouveau paramètre pour que les navigateurs ne gardent pas l'ancienne image.
+CAPV = {'inge-strategie.jpg': '20261216'}
 
 HEAD = '''<!doctype html>
 <html lang="fr">
@@ -48,7 +50,7 @@ def feature(f, i):
         right = '<div class="radio">' + ''.join(f'<div class="bubble">{MIC}<p>« {q} »<small>{s}</small></p></div>' for q, s in f['radio']) + '</div>'
     else:
         note = f'<p class="capnote">{f["note"]}</p>' if f.get('note') else ''
-        right = f'<div><div class="cap"><img src="captures/{f["cap"]}?v=20261215f" alt="{html.escape(f["alt"])}" loading="lazy"></div>{note}</div>'
+        right = f'<div><div class="cap"><img src="captures/{f["cap"]}?v={CAPV.get(f["cap"], "20261215f")}" alt="{html.escape(f["alt"])}" loading="lazy"></div>{note}</div>'
     idattr = f' id="{f["id"]}"' if f.get('id') else ''
     return f'''<section class="{tone}"{idattr}>
   <div class="wrap feat{rev}">
@@ -241,24 +243,27 @@ dict(file='ingenieur.html', num='03', name='Ingénieur de course', title='Ingén
   next=dict(t='Ensuite : <span>l\'ingénieur stratégie</span>', p="Quand s'arrêter, et avec quoi.", page='strategie', label='04 · Ingénieur stratégie')),
 
 # ------------------------------------------------------------------ INGÉNIEUR STRATÉGIE
-dict(file='strategie.html', num='04', name='Ingénieur stratégie', title='Ingénieur stratégie', img='engineer.jpg', dev=True,
+dict(file='strategie.html', num='04', name='Ingénieur stratégie', title='Ingénieur stratégie', img='engineer.jpg',
   h1='Ingénieur <span>stratégie</span>',
-  desc="Ingénieur stratégie, module de Pit Box pour Le Mans Ultimate : le plan de course, l'essence, les arrêts, et le Pit Crew à la voix. En cours de développement.",
+  desc="Ingénieur stratégie, module de Pit Box pour Le Mans Ultimate : le plan de course en sprint ou en endurance jusqu'à 4 pilotes, recalculé en direct sur le dashboard, et le Pit Crew à la voix.",
   sub='Quand s\'arrêter, <span>et avec quoi</span>',
-  lead="Avant la course, il prépare ton plan : combien d'arrêts, quand, combien d'essence, quels pneus. Pendant la course, il te dit quand rentrer. Au stand, ton Pit Crew prépare l'arrêt à la voix.",
-  chips=['Le Mans Ultimate', 'Plan de course', 'Pit Crew à la voix', 'Essence au tour près'],
+  lead="Avant la course, il prépare ton plan : combien d'arrêts, quand, combien d'essence, qui prend le volant. Pendant la course, il le recalcule à chaque tour et te prévient quand il change. Au stand, ton Pit Crew prépare l'arrêt à la voix.",
+  chips=['Le Mans Ultimate', 'Sprint et endurance', 'Jusqu\'à 4 pilotes', 'Recalculé en direct', 'Pit Crew à la voix'],
   features=[
-    dict(kicker='Avant la course', h2='Ton plan, <span>tout prêt</span>', cap='inge-strategie.jpg', alt="Stratégie : consommation mesurée et carburant à mettre",
-      bullets=["<b>Consommation mesurée</b> sur tes tours d'essais, pas estimée.",
-               "<b>Nombre d'arrêts</b> et fenêtre de chaque arrêt.",
-               "<b>Essence et pneus</b> pour chaque relais."]),
+    dict(kicker='Avant la course', h2='Ton plan, <span>tout prêt</span>', cap='inge-strategie.jpg', alt="Plan de course : pilotes, relais et arrêts",
+      bullets=["<b>Qualification, sprint ou endurance</b>, seul ou jusqu'à 4 pilotes.",
+               "<b>Rythme et consommation de chaque pilote</b> : les tiens mesurés sur tes séances, ceux de tes coéquipiers repris de leurs séances.",
+               "<b>Essence, relais et arrêts</b> avec leur fenêtre, et le temps de conduite de chacun face au minimum imposé."]),
+    dict(kicker='Pendant la course', h2='Un plan <span>qui suit la course</span>', tone='tone-black',
+      paras=["À chaque tour, le plan est recalculé avec les vrais chronos et la vraie consommation du pilote au volant, la météo et les neutralisations. Sur l'écran Stratégie du dashboard, « Plan modifié » s'affiche avec la raison, et quatre tuiles suivent les pilotes : rythme, consommation, relais restants, et qui prend le volant au prochain arrêt."],
+      radio=[("Le plan change. On rentre au tour 13.", "Ingénieur : pluie"), ("La fenêtre d'arrêt est ouverte.", "Ingénieur : arrêt"), ("Arrêt gratuit, on rentre sous neutralisation.", "Ingénieur : voiture de sécurité")]),
     dict(kicker='Le Pit Crew', h2='Ton arrêt <span>à la voix</span>', tone='tone-navy',
       paras=["Tu demandes, ton équipe règle le menu des stands du jeu. Tu ne lâches pas le volant."],
       radio=[("Réparation complète.", "Toi : « répare tout »"), ("Changement des freins.", "Toi : « change les freins »"), ("Pressions augmentées d'un cran.", "Toi : « monte les pressions »")]),
   ],
-  table=[("État", "En cours de développement : le Pit Crew à la voix est déjà dans Pit Box, le plan de course arrive."),
-         ("Jeu", "Le Mans Ultimate uniquement : le menu des stands est réglé directement dans le jeu."),
+  table=[("Jeu", "Le Mans Ultimate uniquement : le menu des stands est réglé directement dans le jeu."),
          ("Essence", "Ce que tu demandes est exactement ce qui est ajouté à l'arrêt."),
+         ("Dashboard", "L'écran Stratégie du dashboard PRD PIT BOX (Pit Box Full) affiche le plan recalculé en direct."),
          ("Offre", "Pit Box Starter (gratuit) : à Spa-Francorchamps. Pit Box Full (offert aux donateurs dès un café) : les 20 circuits de LMU, et chaque nouvelle version en avant-première.")],
   next=dict(t='Ensuite : <span>Motion</span>', p="Côté matériel : les mouvements de ta voiture à l'écran ou sur ta plateforme.", page='motion', label='05 · Motion')),
 
