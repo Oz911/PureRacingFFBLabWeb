@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v=33">
 <link rel="stylesheet" href="theme-clair.css?v=2">
+<link rel="stylesheet" href="coach-spa/coach-spa.css?v=3">
 </head>
 <body class="clair">
 
@@ -25,7 +26,7 @@
     <p class="lead">Un spotter et trois ingénieurs à la radio : performance, course et stratégie. Et tout ce qu'il faut pour faire vibrer, bouger et ressentir ta voiture. Dans un seul plugin.</p>
     <div class="cta">
       <a class="btn red" href="#modules">Découvrir les modules</a>
-      <a class="btn ghost" href="#video">▶ Voir Pit Box en vidéo</a>
+      <a class="btn ghost" href="#video">▶ Un tour de Spa avec le coach</a>
       <a class="btn ghost heartlink" href="#soutenir">♥ Soutenir le projet</a>
     </div>
   </div>
@@ -83,28 +84,31 @@
   </div>
 </section>
 
-<!-- ================= VIDÉO ================= -->
+<!-- ================= COACH À SPA (Pat, 16/12 : remplace « Pit Box en action ») ================= -->
 <section id="video" class="tone-black">
-  <div class="wrap tour">
-    <div class="head">
-      <div>
-        <div class="kicker">Pit Box en action</div>
-        <h2>L'environnement <span>Pit Box</span></h2>
-        <p class="lead">Au cœur de Pit Box, le FX Hub relie tous les modules et garde chacune de tes séances en mémoire. Tu parles, ton équipe écoute, analyse et te répond à la radio.</p>
+  <div class="wrap" id="coach-spa">
+    <div class="kicker">Coach Training · Spa-Francorchamps</div>
+    <h2>Un tour de Spa <span>avec ton coach</span></h2>
+    <p class="lead">Le coach suit ta voiture virage après virage et te parle à la radio, juste avant le point de freinage. Entre les virages, il te donne tes secteurs, ton objectif et l'état de la voiture. Un tour en GT3, en temps réel.</p>
+    <div class="cs-stage">
+      <div class="cs-card cs-map" id="cs-mapcard"><div class="cs-tag">Démonstration · LMGT3 à Spa · objectif 2:20.2</div>
+        <div class="cs-mapbox"><svg class="cs-svg" id="cs-map" role="img" aria-label="Carte de Spa-Francorchamps : la voiture fait un tour, les virages s'allument et le coach donne ses conseils"></svg></div>
+        <div class="cs-ctrl"><button type="button" id="cs-play">❚❚ Pause</button><button type="button" data-sp="1" class="on">×1</button><button type="button" data-sp="2">×2</button><button type="button" data-sp="4">×4</button><button type="button" id="cs-snd">🔈 Voix du coach</button></div>
       </div>
-      <ul>
-        <li>Le Spotter, tes yeux autour de la voiture, dans les deux sens</li>
-        <li>Les ingénieurs performance et de course se souviennent de tes séances</li>
-        <li>L'ingénieur stratégie prépare tes arrêts, à la voix</li>
-      </ul>
+      <div class="cs-side">
+        <div class="cs-card cs-hud">
+          <div class="cs-lab">Vitesse</div><div class="cs-big" id="cs-spd">0<small>km/h</small></div>
+          <div class="cs-row"><div><div class="cs-lab">Chrono</div><div class="cs-chrono" id="cs-chr">0:00.000</div></div><div style="text-align:right"><div class="cs-lab">Rapport</div><div class="cs-gear" id="cs-gr">1</div></div></div>
+          <div class="cs-row" style="display:block"><div class="cs-lab">Accélérateur</div><div class="cs-bar"><i id="cs-thr" style="background:var(--cok)"></i></div>
+          <div class="cs-lab" style="margin-top:8px">Frein</div><div class="cs-bar"><i id="cs-brk" style="background:var(--cred)"></i></div></div>
+          <div class="cs-corner" id="cs-cn">&nbsp;</div>
+          <div class="cs-secs"><div><span>S1</span><b id="cs-s1">–</b></div><div><span>S2</span><b id="cs-s2">–</b></div><div><span>S3</span><b id="cs-s3">–</b></div></div>
+        </div>
+        <div class="cs-card cs-radio"><div class="cs-lab">Radio du coach</div><ul id="cs-feed" aria-live="off"></ul></div>
+      </div>
+      <div class="cs-card cs-strip"><svg id="cs-strip" preserveAspectRatio="none" aria-hidden="true"></svg></div>
     </div>
-    <div class="screen vplay" id="env-video">
-      <video src="video/pitbox-environnement.mp4" poster="video/pitbox-environnement-affiche.jpg" playsinline preload="none" aria-label="Animation : le pilote, le Spotter, le FX Hub et les modules de Pit Box, avec les échanges radio"></video>
-      <button class="vplay-btn" type="button" aria-label="Lancer la vidéo : comment fonctionne Pit Box, 1 minute, avec le son">
-        <span class="box"><span class="disc"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-        <span class="txt"><b>Comment fonctionne Pit Box</b><small>1 min · avec le son</small></span></span>
-      </button>
-    </div>
+    <p class="cs-note">Tracé, vitesses, rapports et pédales : le vrai tour de référence GT3 de Pit Box à Spa. Les phrases et la voix sont celles du coach dans le plugin ; l'objectif, les écarts, l'essence et les températures sont là pour la démonstration. La voix ne joue qu'à la vitesse ×1.</p>
   </div>
 </section>
 
@@ -299,6 +303,8 @@ k.addEventListener('click',function(){b.classList.add('on');v.controls=true;v.mu
 v.addEventListener('ended',function(){b.classList.remove('on');v.controls=false;v.load();});});
 </script>
 <script src="site.js?v=33"></script>
+<script src="coach-spa/data.js?v=1"></script>
+<script src="coach-spa/coach-spa.js?v=2"></script>
 <script>
 /* Accroche qui tourne sous le titre (inspiration : en-têtes vidéo dynamiques). */
 (function(){
