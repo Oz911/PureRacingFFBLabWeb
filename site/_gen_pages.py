@@ -2,7 +2,7 @@
 import html, sys
 OUT = sys.argv[1]
 # À augmenter quand site.css ou site.js changent : les navigateurs gardent l'ancien fichier 10 min.
-VERSION = '35'
+VERSION = '37'
 # Captures refaites : nouveau paramètre pour que les navigateurs ne gardent pas l'ancienne image.
 CAPV = {'inge-strategie.jpg': '20261216'}
 
@@ -363,6 +363,8 @@ dict(file='dash.html', num='08', name='Dash', title='Dash', img='dash.jpg',
         desc="La stratégie en direct : carburant, énergie, fenêtre d'arrêt, plan recommandé et état des pneus."),
       dict(name='Pit Crew', img='pit-crew.jpg', tag='LMU',
         desc="Dans la voie des stands : l'arrêt en cours étape par étape, le chrono, et ta position à la sortie."),
+      dict(name='État de la voiture', img='etat-voiture.jpg', tag='LMU',
+        desc="Après un choc, ta voiture vue de dessus : les zones touchées, la crevaison, et le temps de réparation estimé."),
     ]),
   # Plus de galerie dans le plugin (Pat, 9/12) : la page Dash n'y présente que PRD PIT BOX ; les autres modèles sont ici.
   features=[
