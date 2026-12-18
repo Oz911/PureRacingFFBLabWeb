@@ -452,7 +452,7 @@ table.ref td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
 .ba figcaption{font:700 italic 24px var(--title);text-transform:uppercase;color:var(--dim)}
 .ba figcaption.red{color:var(--accent)}
 .ba-shot{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:#000 center/cover}
-.ba-shot.hud{background-image:url(video/avec-hud.jpg)}.ba-shot.clean{background-image:url(video/hero.jpg)}
+.ba-shot.hud{background-image:url(video/avec-hud.jpg?v=2)}.ba-shot.clean{background-image:url(video/avec-pitbox.jpg?v=2)}
 .ba-shot.clean{border-color:rgba(253,20,36,.6)}
 .ba-shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
 .ba-shot .vplay-btn{background:rgba(4,6,14,.25);-webkit-backdrop-filter:none;backdrop-filter:none}
