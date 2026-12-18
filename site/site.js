@@ -45,7 +45,8 @@ window.PRFX = {
   // Hauteur envoyée à la page Odoo, qui ajuste le cadre (pas de double barre de défilement).
   var last = 0;
   function post() {
-    var h = Math.ceil(document.documentElement.scrollHeight);
+    // Hauteur du contenu, pas de la fenêtre : sinon le cadre ne rétrécit jamais (téléphone tourné, fenêtre élargie).
+    var h = Math.ceil(document.body.getBoundingClientRect().height);
     if (Math.abs(h - last) < 2) return;
     last = h;
     try { parent.postMessage({ prfxHeight: h, page: location.pathname }, '*'); } catch (e) {}
