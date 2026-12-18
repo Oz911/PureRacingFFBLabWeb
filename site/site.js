@@ -128,7 +128,9 @@ window.PRFX = {
     }
   }
   document.addEventListener('click', function (e) {
-    var t = e.target; if (!t || t.tagName !== 'IMG' || !t.closest('.cap')) return;
-    e.preventDefault(); open(t.currentSrc || t.src, t.alt, e.pageY);
+    var t = e.target, b = t && t.closest && t.closest('#ecurie .v button');
+    if (b) t = b.querySelector('img');   // section « Ton écurie » : aussi au clavier
+    if (!t || t.tagName !== 'IMG' || !(b || t.closest('.cap'))) return;
+    e.preventDefault(); open(t.currentSrc || t.src, t.alt, e.pageY || t.getBoundingClientRect().top + window.scrollY);
   });
 })();

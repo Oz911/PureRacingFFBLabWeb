@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="site.css?v=36">
 <link rel="stylesheet" href="theme-clair.css?v=2">
 <link rel="stylesheet" href="coach-spa/coach-spa.css?v=3">
+<link rel="stylesheet" href="ecurie/ecurie.css?v=1">
 </head>
 <body class="clair">
 
@@ -84,6 +85,55 @@
   </div>
 </section>
 
+<!-- ================= TON ÉCURIE (résumé : piste, analyse, garage, course, stand) ================= -->
+<section id="ecurie" class="tone-steel">
+  <div class="wrap">
+    <div class="kicker">Tout est lié</div>
+    <h2>Ton écurie, <span>du premier tour au drapeau</span></h2>
+    <p class="lead">Une voix dans ton casque, un écran sur ton volant, une analyse au garage. Chaque membre de l'équipe prend le relais du précédent.</p>
+    <div class="ec">
+      <article class=un>
+        <div class="v">
+          <button type="button" class="g" style="--p:center" aria-label="Agrandir : Vue du cockpit à Pouhon"><img src="ecurie/piste.jpg" alt="Vue du cockpit à Pouhon" loading="lazy"></button>
+          <button type="button" class="d" aria-label="Agrandir : Dashboard Performance, virage par virage"><img src="ecurie/d-perf.jpg" alt="Dashboard Performance, virage par virage" loading="lazy"></button>
+        </div>
+        <div class="t"><div class="q">En piste</div><h3>Le coach te guide</h3><p>Il connaît chaque virage et te parle juste avant le freinage. Ton dashboard te montre où tu gagnes et où tu perds, pendant que tu roules.</p>
+          <button type="button" class="s" data-a="tr_mark_freine_fort"><i><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></i><span><small>Coach</small><b>« Freine fort ! »</b></span></button></div>
+      </article>
+      <article>
+        <div class="v">
+          <button type="button" class="g" style="--p:left top" aria-label="Agrandir : Analyse de trajectoire dans un virage"><img src="ecurie/traj.jpg" alt="Analyse de trajectoire dans un virage" loading="lazy"></button>
+        </div>
+        <div class="t"><div class="q">Après la séance</div><h3>Tu vois où tu perds</h3><p>Ta trajectoire face à la référence, tes pédales, ton volant. L'ingénieur performance t'explique l'entrée, la corde et la sortie.</p></div>
+      </article>
+      <article>
+        <div class="v">
+          <button type="button" class="g" style="--p:right top" aria-label="Agrandir : Diagnostic du setup et réglages proposés"><img src="ecurie/setup.jpg" alt="Diagnostic du setup et réglages proposés" loading="lazy"></button>
+        </div>
+        <div class="t"><div class="q">Au garage</div><h3>Tu sais quoi régler</h3><p>L'ingénieur de course lit ta télémétrie, passe ton setup en revue et te propose les réglages à essayer, avec la raison.</p></div>
+      </article>
+      <article>
+        <div class="v">
+          <button type="button" class="g" style="--p:left top" aria-label="Agrandir : Préparation de la stratégie"><img src="ecurie/plan.jpg" alt="Préparation de la stratégie" loading="lazy"></button>
+          <button type="button" class="d" aria-label="Agrandir : Dashboard Stratégie, plan modifié par la pluie"><img src="ecurie/d-strat.jpg" alt="Dashboard Stratégie, plan modifié par la pluie" loading="lazy"></button>
+        </div>
+        <div class="t"><div class="q">En course</div><h3>Ta stratégie suit la course</h3><p>Jusqu'à quatre pilotes en endurance. La pluie arrive ? L'ingénieur stratégie refait le plan et te prévient.</p>
+          <button type="button" class="s" data-a="st_plan_maj"><i><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></i><span><small>Ingénieur stratégie</small><b>« Le plan change. »</b></span></button></div>
+      </article>
+      <article>
+        <div class="v">
+          <button type="button" class="g" style="--p:center top" aria-label="Agrandir : Vue du cockpit dans la voie des stands"><img src="ecurie/stand.jpg" alt="Vue du cockpit dans la voie des stands" loading="lazy"></button>
+          <button type="button" class="d" aria-label="Agrandir : Dashboard Voie des stands, plan d'arrêt"><img src="ecurie/d-stands.jpg" alt="Dashboard Voie des stands, plan d'arrêt" loading="lazy"></button>
+          <button type="button" class="d d2" aria-label="Agrandir : Dashboard État de la voiture après un choc"><img src="ecurie/d-etat.jpg" alt="Dashboard État de la voiture après un choc" loading="lazy"></button>
+        </div>
+        <div class="t"><div class="q">Au stand</div><h3>Ton Pit Crew est prêt</h3><p>Pneus, essence, réparations : tu demandes à la voix, le menu des stands se règle. Après un choc, tu vois l'état de ta voiture.</p>
+          <button type="button" class="s" data-a="pc_box_prochain_tour"><i><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></i><span><small>Pit Crew</small><b>« Box au prochain tour. »</b></span></button></div>
+      </article>
+    </div>
+    <p class="fin">Un seul plugin. <span>Toute l'équipe travaille ensemble.</span></p>
+  </div>
+</section>
+
 <!-- ================= COACH À SPA (Pat, 16/12 : remplace « Pit Box en action ») ================= -->
 <section id="video" class="tone-black">
   <div class="wrap" id="coach-spa">
@@ -118,13 +168,6 @@
     <div class="kicker">Les modules</div>
     <h2>Une séance <span>de A à Z</span></h2>
     <p class="lead">Les modules suivent le déroulé d'une séance. Tu actives seulement ceux qui correspondent à ton matériel : ceux que tu coupes ne consomment rien.</p>
-
-    <div class="flow" aria-label="Déroulé d'une séance">
-      <div><i>01</i><b>La radio</b><span>Ton spotter, en piste</span></div>
-      <div><i>02</i><b>Je progresse</b><span>L'ingénieur performance, virage par virage</span></div>
-      <div><i>03</i><b>Je règle</b><span>L'ingénieur de course, au garage</span></div>
-      <div><i>04</i><b>Je cours</b><span>L'ingénieur stratégie, jusqu'au drapeau</span></div>
-    </div>
 
     <div class="group">
       <h3><span class="gt">En piste</span><small>Ton écurie à la radio, pendant la séance</small></h3>
@@ -297,12 +340,19 @@
 </section>
 
 <script>
+/* « Ton écurie » : un clic fait entendre une phrase (l'agrandissement des écrans est dans site.js). */
+(function(){var e=document.getElementById('ecurie'),au,on;
+function fin(){if(on)on.classList.remove('on');on=null;}
+e.addEventListener('click',function(ev){var s=ev.target.closest('.s');
+if(s){if(au)au.pause();fin();on=s;s.classList.add('on');au=new Audio('ecurie/'+s.dataset.a+'.mp3');au.onended=fin;au.play().catch(fin);}});})();
+</script>
+<script>
 /* Vidéos « avec Pit Box » et « L'environnement Pit Box » : affiche + bouton, lancées au clic avec le son. */
 ['env-video','ba-voice'].forEach(function(id){var b=document.getElementById(id);if(!b)return;var v=b.querySelector('video'),k=b.querySelector('.vplay-btn');
 k.addEventListener('click',function(){b.classList.add('on');v.controls=true;v.muted=false;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play();});});
 v.addEventListener('ended',function(){b.classList.remove('on');v.controls=false;v.load();});});
 </script>
-<script src="site.js?v=33"></script>
+<script src="site.js?v=36"></script>
 <script src="coach-spa/data.js?v=1"></script>
 <script src="coach-spa/coach-spa.js?v=2"></script>
 <script>

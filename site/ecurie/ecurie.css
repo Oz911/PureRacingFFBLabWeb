@@ -1,0 +1,22 @@
+/* Accueil : « Ton écurie, du premier tour au drapeau » (maquette validée par Pat le 18/12). */
+#ecurie .ec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:34px}
+#ecurie .ec article{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(15,27,61,.08)}
+#ecurie .ec .v{position:relative;background:#0D0F14;aspect-ratio:16/10;overflow:hidden}
+#ecurie .ec .v button{all:unset;cursor:zoom-in;display:block}
+#ecurie .ec .v button:focus-visible,#ecurie .ec .s:focus-visible{outline:3px solid #E10600;outline-offset:-3px}
+#ecurie .ec .v .g{position:absolute;inset:0}#ecurie .ec .v .g img{width:100%;height:100%;object-fit:cover;object-position:var(--p,center top)}
+#ecurie .ec .v .d{position:absolute;right:16px;bottom:16px;width:47%;border:5px solid #15181F;border-radius:12px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.65)}
+#ecurie .ec .v .d img{width:100%}#ecurie .ec .v .d2{right:auto;left:16px}
+#ecurie .ec .t{padding:20px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+#ecurie .ec .q{font:700 16px/1 var(--title);color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+#ecurie .ec h3{font-size:34px;font-style:italic;color:#0F1B3D}
+#ecurie .ec p{margin:0;color:var(--muted);max-width:60ch}
+#ecurie .ec .s{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;background:#0F1B3D;color:#fff;border-radius:10px;padding:10px 16px 10px 10px;margin-top:auto;min-height:44px;box-sizing:border-box;align-self:flex-start}
+#ecurie .ec .s i{flex:none;width:34px;height:34px;border-radius:50%;background:#E10600;display:grid;place-items:center}
+#ecurie .ec .s b{font-weight:600}#ecurie .ec .s small{display:block;font:700 13px/1.2 var(--title);letter-spacing:.06em;color:#FFB9B6;text-transform:uppercase}
+#ecurie .ec .s.on i{box-shadow:0 0 0 5px rgba(225,6,0,.35)}
+#ecurie .ec .un{grid-column:1/-1;flex-direction:row}#ecurie .ec .un .v{flex:0 0 66%;aspect-ratio:16/9}#ecurie .ec .un .d{width:44%}#ecurie .ec .un .t{justify-content:center;padding:28px 34px}#ecurie .ec .un .s{margin-top:8px}#ecurie .ec .un h3{font-size:46px}
+#ecurie .fin{margin-top:28px;font:700 italic clamp(24px,2.6vw,34px)/1.15 var(--title);text-transform:uppercase;color:#0F1B3D;text-align:center}
+#ecurie .fin span{color:var(--accent)}
+@media(max-width:820px){#ecurie .ec{grid-template-columns:minmax(0,1fr)}#ecurie .ec .un{flex-direction:column}#ecurie .ec .un .v{flex:none;width:100%;aspect-ratio:16/11}#ecurie .ec .v .d,#ecurie .ec .un .d{width:54%;right:10px;bottom:10px;border-width:3px}#ecurie .ec .t,#ecurie .ec .un .t{padding:18px}#ecurie .ec h3,#ecurie .ec .un h3{font-size:32px}}
+@media(max-width:820px){#ecurie .ec .v .d2{left:8px;width:47%}#ecurie .ec .v .d:has(+.d2){right:8px;width:47%}}
