@@ -2,7 +2,7 @@
 import html, sys
 OUT = sys.argv[1]
 # À augmenter quand site.css ou site.js changent : les navigateurs gardent l'ancien fichier 10 min.
-VERSION = '37'
+VERSION = '38'
 # Captures refaites : nouveau paramètre pour que les navigateurs ne gardent pas l'ancienne image.
 CAPV = {'inge-strategie.jpg': '20261216'}
 
@@ -96,31 +96,6 @@ def table(rows, tone):
 </section>
 '''
 
-def gallery(g, tone):
-    cards = ''
-    for d in g['items']:
-        cards += f'''<article class="dcard" id="{d['slug']}">
-      <div class="dimg"><img src="img/dash/{d['img']}" alt="Dashboard {html.escape(d['name'])}" width="480" height="270" loading="lazy"></div>
-      <div class="dbody">
-        {'<span class="dfull">Pit Box Full version</span>' if d.get('full') else ''}<div class="dk">{d['kicker']}</div>
-        <h3>{d['name']}</h3>
-        <p>{d['desc']}</p>
-        <a class="btn red" href="{d['url']}" target="_top" rel="noopener">{d.get('btn', 'Télécharger')}</a>
-      </div>
-    </article>
-'''
-    return f'''<!-- ================= GALERIE ================= -->
-<section class="{tone}" id="galerie">
-  <div class="wrap">
-    <div class="kicker">{g['kicker']}</div>
-    <h2>{g['h2']}</h2>
-    {'<p class="lead">' + g['lead'] + '</p>' if g.get('lead') else ''}
-    <div class="dgrid">
-    {cards}</div>
-  </div>
-</section>
-'''
-
 def showcase(c):
     shots = ''.join(f'''<figure class="pbx-shot">
           <img src="img/dash/pitbox/{x['img']}" alt="PRD PIT BOX, écran {html.escape(x['name'])}" width="800" height="447" loading="lazy">
@@ -171,8 +146,6 @@ def page(p):
     for i, f in enumerate(p['features']):
         s += feature(f, i)
     n = len(p['features'])
-    if p.get('gallery'):
-        s += gallery(p['gallery'], TONES[n % len(TONES)]); n += 1
     if p.get('boxes'):
         s += boxes(p['boxes'], TONES[n % len(TONES)]); n += 1
     s += table(p['table'], 'tone-steel' if TONES[(n - 1) % len(TONES)] != 'tone-steel' else 'tone-black')
@@ -339,14 +312,14 @@ dict(file='ffb-analyzer.html', num='07', name='FFB Analyzer', title='FFB Analyze
          ("Jeu", "Le Mans Ultimate."),
          ("Sessions", "Chaque séance est enregistrée : tu compares tes réglages d'un jour à l'autre."),
          ("Tablette", "Une page de suivi en direct s'ouvre sur une tablette ou un téléphone du même Wi-Fi.")],
-  next=dict(t='Ensuite : <span>Dash</span>', p="Des tableaux de bord SimHub pour tous les styles de pilotage.", page='dash', label='08 · Dash')),
+  next=dict(t='Ensuite : <span>Dash</span>', p="PRD PIT BOX, le tableau de bord SimHub relié à ton écurie.", page='dash', label='08 · Dash')),
 
 # ------------------------------------------------------------------ DASH
 dict(file='dash.html', num='08', name='Dash', title='Dash', img='dash.jpg',
-  desc="Dash, module de Pit Box : une collection de tableaux de bord SimHub, modernes ou classiques.",
-  sub='Tableaux <span>de bord</span>',
-  lead="Une collection de tableaux de bord pour SimHub, du plus épuré au plus complet, avec des designs modernes ou classiques. Un clic sur un modèle, et tu le télécharges.",
-  chips=['SimHub', 'Modernes et classiques', 'Drapeaux et rivaux', 'Téléchargement direct'],
+  desc="Dash, module de Pit Box : PRD PIT BOX, le tableau de bord SimHub relié à ton ingénieur et à ton Pit Crew.",
+  sub='Le tableau <span>de bord</span>',
+  lead="PRD PIT BOX, le tableau de bord SimHub pensé pour Pit Box : il affiche la bonne information au bon moment, du démarrage à l'arrêt aux stands.",
+  chips=['SimHub', 'Six écrans', 'Changement automatique', 'Pit Box Full'],
   showcase=dict(kicker='Le dashboard de Pit Box', h2='PRD PIT BOX <span>complète ton écurie</span>',
     paras=["Ce que ton ingénieur et ton Pit Crew te disent à la radio, tu le retrouves sous les yeux. Cinq écrans qui se succèdent tout seuls : au démarrage, en piste, aux stands. Et après un choc, l'état de ta voiture vue de dessus, zone par zone.",
            "Démarrage et Course fonctionnent avec tous les jeux. Performance, Ingénieur et Pit Crew sont faits pour Le Mans Ultimate."],
@@ -366,27 +339,9 @@ dict(file='dash.html', num='08', name='Dash', title='Dash', img='dash.jpg',
       dict(name='État de la voiture', img='etat-voiture.jpg', tag='LMU',
         desc="Après un choc, ta voiture vue de dessus : les zones touchées, la crevaison, et le temps de réparation estimé."),
     ]),
-  # Plus de galerie dans le plugin (Pat, 9/12) : la page Dash n'y présente que PRD PIT BOX ; les autres modèles sont ici.
-  features=[
-  ],
-  gallery=dict(kicker='Les dashboards', h2='Télécharge <span>ton modèle</span>',
-    lead="Six modèles gratuits : télécharge le fichier .simhubdash, puis double-clique dessus, SimHub l'installe.",
-    items=[
-      dict(slug='prd01', name='PRD01', kicker='Modern · GT', img='prd01.png', url='https://pureracing-fx.odoo.com/web/content/1723?unique=76448d17c0d5100cb995ca558174c2e2afaffe02&download=true',
-           desc="Inspiré du tableau de bord SPC d'iRacing, enrichi de nombreuses fonctions : G-mètre, données de télémétrie, classement et bien d'autres."),
-      dict(slug='st800', name='ST800', kicker='Classic · Open Wheel', img='st800.png', url='https://pureracing-fx.odoo.com/web/content/1724?unique=b0700aaa3c8d2d7c6a71441eabea7dd0e2633340&download=true',
-           desc="Un dashboard à aiguille inspiré des célèbres instruments STACK, présents à bord de nombreuses monoplaces."),
-      dict(slug='prd-rallye', name='PRD Rallye', kicker='Modern · Rallye', img='prd-rallye.png', url='https://pureracing-fx.odoo.com/web/content/1762?unique=b4d7cca768661a3a81eb3205634bf27a9e2b7b36&download=true',
-           desc="Un design simple avec les informations essentielles pour affronter les spéciales de rallye."),
-      dict(slug='prd02', name='PRD02', kicker='Modern · GT', img='prd02.png', url='https://pureracing-fx.odoo.com/web/content/1727?unique=a87b8ee58e9f9fdbef29fd1a7c8cb44e4c961eb5&download=true',
-           desc="Un dashboard numérique sur un seul écran, avec toutes les informations essentielles."),
-      dict(slug='analog-dash', name='Analog Dash', kicker='Classic · GT', img='analog-dash.png', url='https://pureracing-fx.odoo.com/web/content/1788?unique=5df26209cfd6faa81cbde75966e9f55eb908a9b6&download=true',
-           desc="Un dashboard analogique avec toute une panoplie d'instruments à aiguilles."),
-      dict(slug='prd-rs01', name='PRD RS01', kicker='Modern · GT', img='prd-rs01.png', url='https://pureracing-fx.odoo.com/web/content/1726?unique=c94affe3b9be0ad82ece835b69dd6513fbe464bb&download=true',
-           desc="L'esprit de l'instrumentation d'origine de la Renault Sport RS01, avec un affichage numérique lisible d'un coup d'œil."),
-    ]),
+  # Seul PRD PIT BOX est présenté (Pat, 19/12) : les six anciens modèles ont été retirés du site.
+  features=[],
   table=[("PRD PIT BOX", "Pit Box Full : dans le plugin, page Dash, bouton « Télécharger et installer »."),
-         ("Autres modèles", "Télécharge le modèle sur cette page, puis double-clique dessus : SimHub l'ajoute à tes tableaux de bord."),
          ("Écrans", "Un écran de PC, un écran secondaire, une tablette ou un écran de volant reconnu par SimHub.")],
   next=dict(t='Retour <span>à Pit Box</span>', p="Les huit modules, la vidéo et l'installation.", page='accueil', label='Accueil')),
 ]
