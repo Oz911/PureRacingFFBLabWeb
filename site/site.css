@@ -471,3 +471,12 @@ table.ref td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
 .pbx-grid .pbx-shot{flex:0 0 calc((100% - 36px)/3)}
 @media (max-width:1100px){.pbx-top{grid-template-columns:1fr}.pbx-grid .pbx-shot{flex-basis:calc((100% - 18px)/2)}}
 @media (max-width:600px){.pbx-grid .pbx-shot{flex-basis:100%}.pbx-show{padding-block:48px}}
+
+/* Invitation au Discord au moment du téléchargement. */
+.dcinv{position:absolute;left:0;top:0;width:100%;z-index:9998;background:rgba(5,6,9,.62);animation:lbIn .15s ease}
+.dcinv-box{position:absolute;left:0;right:0;margin:0 auto;width:calc(100% - 32px);max-width:500px;padding:28px;border-radius:16px;background:var(--panel);border:1px solid var(--line2);color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.dcinv-box h3{font-size:30px;font-style:italic;margin-top:14px}
+.dcinv-box h3 span{color:var(--accent)}
+.dcinv-box p{color:var(--muted);margin:12px 0 22px}
+.dcinv-go{display:flex;flex-wrap:wrap;gap:12px}
+.dcinv-go .btn{cursor:pointer;justify-content:center;flex:1 1 auto}

@@ -137,3 +137,51 @@ window.PRFX = {
     e.preventDefault(); open(t.currentSrc || t.src, t.alt, e.pageY || t.getBoundingClientRect().top + window.scrollY);
   });
 })();
+
+// Invitation au Discord quand on clique sur « Télécharger » : le téléchargement part normalement,
+// la fenêtre ne bloque rien. Dans Odoo, elle est placée au milieu de la zone visible (même méthode que le zoom).
+(function () {
+  var ov = null, io = null, back = null;
+  function close() {
+    if (!ov) return;
+    if (io) io.disconnect();
+    ov.remove(); ov = io = null; document.removeEventListener('keydown', key);
+    if (back) back.focus({ preventScroll: true });
+  }
+  function key(e) { if (e.key === 'Escape') close(); }
+  function open(a) {
+    close(); back = a;
+    ov = document.createElement('div'); ov.className = 'dcinv';
+    ov.style.height = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) + 'px';
+    ov.innerHTML = '<div class="dcinv-box" role="dialog" aria-modal="true" aria-labelledby="dcinv-t">' +
+      '<div class="kicker">Ton téléchargement démarre</div>' +
+      '<h3 id="dcinv-t">Rejoins l\'écurie <span>sur Discord</span></h3>' +
+      '<p>De l\'aide pour l\'installation, les nouveautés de Pit Box et les tours des autres pilotes. C\'est gratuit, et tu peux venir quand tu veux.</p>' +
+      '<div class="dcinv-go"><a class="btn red" target="_blank" rel="noopener">Rejoindre le Discord</a>' +
+      '<button class="btn" type="button">Plus tard</button></div></div>';
+    var box = ov.firstChild, go = box.querySelector('a');
+    go.href = window.PRFX.discord;
+    ov.addEventListener('click', function (e) { if (e.target === ov || e.target.closest('.btn')) close(); });
+    document.addEventListener('keydown', key);
+    document.body.appendChild(ov);
+    function place(mid) {
+      var max = ov.offsetHeight - box.offsetHeight - 12;
+      box.style.top = Math.max(12, Math.min(max, mid - box.offsetHeight / 2)) + 'px';
+    }
+    // D'abord autour du bouton cliqué, puis au milieu de la zone visible dès qu'elle est mesurée.
+    var r = a.getBoundingClientRect(); place(r.top + r.height / 2 + window.scrollY);
+    go.focus({ preventScroll: true });
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(function (en) {
+        var v = en[0].intersectionRect;
+        if (ov && v.height > 40) place(v.top + v.height / 2 + window.scrollY);
+        if (io) io.disconnect();
+      });
+      io.observe(ov);
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-prfx="download"]');
+    if (a) open(a);
+  });
+})();
