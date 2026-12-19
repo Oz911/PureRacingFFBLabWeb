@@ -238,10 +238,10 @@ dict(file='strategie.html', num='04', name='Ingénieur stratégie', title='Ingé
          ("Essence", "Ce que tu demandes est exactement ce qui est ajouté à l'arrêt."),
          ("Dashboard", "L'écran Stratégie du dashboard PRD PIT BOX (Pit Box Full) affiche le plan recalculé en direct."),
          ("Offre", "Pit Box Starter (gratuit) : à Spa-Francorchamps. Pit Box Full (offert aux donateurs dès un café) : les 20 circuits de LMU, et chaque nouvelle version en avant-première.")],
-  next=dict(t='Ensuite : <span>Motion</span>', p="Côté matériel : les mouvements de ta voiture à l'écran ou sur ta plateforme.", page='motion', label='05 · Motion')),
+  next=dict(t='Ensuite : <span>Dash</span>', p="PRD PIT BOX, le tableau de bord SimHub relié à ton écurie.", page='dash', label='05 · Dash')),
 
 # ------------------------------------------------------------------ ENGINE
-dict(file='engine.html', num='06', name='Engine', title='Engine', img='engine.jpg',
+dict(file='engine.html', num='07', name='Engine', title='Engine', img='engine.jpg',
   desc="Engine, module de Pit Box : profils moteur pour les bass shakers SimHub (ShakeIt), adaptés à chaque voiture.",
   sub='Profils <span>haptiques</span>',
   lead="Engine crée des profils moteur pour les bass shakers de SimHub, adaptés à chaque voiture : l'architecture du moteur, ses régimes, ses couches de vibrations. Il reconnaît la voiture et charge son profil tout seul.",
@@ -260,10 +260,10 @@ dict(file='engine.html', num='06', name='Engine', title='Engine', img='engine.jp
   table=[("Matériel", "Un ou plusieurs bass shakers (transducteurs) branchés sur une carte son, gérés par SimHub ShakeIt."),
          ("Jeu", "Le Mans Ultimate, avec des templates prêts à l'emploi."),
          ("Sortie audio", "Le spectre peut écouter la sortie réelle de tes shakers pour vérifier le rendu.")],
-  next=dict(t='Ensuite : <span>FFB Analyzer</span>', p="Ton force feedback mesuré : écrêtage, marge et couple.", page='ffb-analyzer', label='07 · FFB Analyzer')),
+  next=dict(t='Ensuite : <span>FFB Analyzer</span>', p="Ton force feedback mesuré : écrêtage, marge et couple.", page='ffb-analyzer', label='08 · FFB Analyzer')),
 
 # ------------------------------------------------------------------ MOTION
-dict(file='motion.html', num='05', name='Motion', title='Motion', img='motion.jpg',
+dict(file='motion.html', num='06', name='Motion', title='Motion', img='motion.jpg',
   desc="Motion, module de Pit Box : compensation de vue sur 6 axes par OpenTrack, sur châssis fixe ou dynamique, pour synchroniser ce que tu vois avec les mouvements de ta voiture.",
   sub='Compensation <span>de vue</span>',
   lead="Motion synchronise ce que tu vois avec les mouvements de ta voiture. Il fait de la compensation de vue sur 6 axes, envoyés à OpenTrack, sur châssis fixe comme sur châssis dynamique. Sur châssis fixe, la vue s'incline dans les virages, plonge au freinage et suit le relief : tes yeux perçoivent ce que ton siège ne peut pas faire. Sur châssis dynamique, la vue compense les mouvements de la plateforme : l'image reste en accord avec ce que ton corps ressent.",
@@ -288,10 +288,10 @@ dict(file='motion.html', num='05', name='Motion', title='Motion', img='motion.jp
   table=[("Logiciel", "OpenTrack (gratuit), configuré une fois : entrée UDP sur le port 4242, sortie freetrack. La prise en main du module guide pas à pas."),
          ("Jeu", "Le Mans Ultimate, par son suivi de tête (freetrack)."),
          ("Sens des axes", "Seul Z s'inverse dans OpenTrack ; les autres avec « Inverser » dans Pit Box.")],
-  next=dict(t='Ensuite : <span>Engine</span>', p="Des profils moteur pour tes bass shakers.", page='engine', label='06 · Engine')),
+  next=dict(t='Ensuite : <span>Engine</span>', p="Des profils moteur pour tes bass shakers.", page='engine', label='07 · Engine')),
 
 # ------------------------------------------------------------------ FFB ANALYZER
-dict(file='ffb-analyzer.html', num='07', name='FFB Analyzer', title='FFB Analyzer', img='ffb.jpg',
+dict(file='ffb-analyzer.html', num='08', name='FFB Analyzer', title='FFB Analyzer', img='ffb.jpg',
   desc="FFB Analyzer, module de Pit Box : ton force feedback mesuré tour par tour, écrêtage, marge et couple de la voiture.",
   sub='Force feedback <span>mesuré</span>',
   lead="FFB Analyzer mesure le signal de force feedback pendant que tu roules : la part du tour passée en écrêtage, la marge qui te reste, le couple de la voiture. Tu sais si ton réglage sature, et de combien.",
@@ -312,10 +312,10 @@ dict(file='ffb-analyzer.html', num='07', name='FFB Analyzer', title='FFB Analyze
          ("Jeu", "Le Mans Ultimate."),
          ("Sessions", "Chaque séance est enregistrée : tu compares tes réglages d'un jour à l'autre."),
          ("Tablette", "Une page de suivi en direct s'ouvre sur une tablette ou un téléphone du même Wi-Fi.")],
-  next=dict(t='Ensuite : <span>Dash</span>', p="PRD PIT BOX, le tableau de bord SimHub relié à ton écurie.", page='dash', label='08 · Dash')),
+  next=dict(t='Retour <span>à Pit Box</span>', p="Les huit modules, la vidéo et l'installation.", page='accueil', label='Accueil')),
 
 # ------------------------------------------------------------------ DASH
-dict(file='dash.html', num='08', name='Dash', title='Dash', img='dash.jpg',
+dict(file='dash.html', num='05', name='Dash', title='Dash', img='dash.jpg',
   desc="Dash, module de Pit Box : PRD PIT BOX, le tableau de bord SimHub relié à ton ingénieur et à ton Pit Crew.",
   sub='Le tableau <span>de bord</span>',
   lead="PRD PIT BOX, le tableau de bord SimHub pensé pour Pit Box : il affiche la bonne information au bon moment, du démarrage à l'arrêt aux stands.",
@@ -343,7 +343,7 @@ dict(file='dash.html', num='08', name='Dash', title='Dash', img='dash.jpg',
   features=[],
   table=[("PRD PIT BOX", "Pit Box Full : dans le plugin, page Dash, bouton « Télécharger et installer »."),
          ("Écrans", "Un écran de PC, un écran secondaire, une tablette ou un écran de volant reconnu par SimHub.")],
-  next=dict(t='Retour <span>à Pit Box</span>', p="Les huit modules, la vidéo et l'installation.", page='accueil', label='Accueil')),
+  next=dict(t='Ensuite : <span>Motion</span>', p="Côté matériel : les mouvements de ta voiture à l'écran ou sur ta plateforme.", page='motion', label='06 · Motion')),
 ]
 
 for p in PAGES:
