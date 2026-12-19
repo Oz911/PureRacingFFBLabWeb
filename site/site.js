@@ -9,6 +9,8 @@ window.PRFX = {
   download: 'https://pureracing-fx.odoo.com/telecharger',
   // Page de dons (l'ancienne annonce …/e/600476 est retirée).
   support: 'https://buymeacoffee.com/speedcaradh',
+  // Invitation Discord sans expiration (arrive sur le salon installation).
+  discord: 'https://discord.gg/JkhnyX8kEB',
   odoo: 'https://pureracing-fx.odoo.com',
   // Adresse de chaque page du site Odoo (ce qui suit pureracing-fx.odoo.com).
   // Si une page Odoo change d'adresse, il suffit de corriger la ligne ici.

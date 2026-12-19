@@ -2,7 +2,7 @@
 import html, sys
 OUT = sys.argv[1]
 # À augmenter quand site.css ou site.js changent : les navigateurs gardent l'ancien fichier 10 min.
-VERSION = '38'
+VERSION = '39'
 # Captures refaites : nouveau paramètre pour que les navigateurs ne gardent pas l'ancienne image.
 CAPV = {'inge-strategie.jpg': '20261216'}
 
@@ -133,6 +133,7 @@ def nxt(n):
       <div class="links">
         <a class="btn" data-page="{n['page']}">{n['label']} →</a>
         <a class="btn red" data-prfx="download" target="_top" href="#">Télécharger Pit Box</a>
+        <a class="btn" data-prfx="discord" target="_blank" rel="noopener" href="#">Rejoindre le Discord</a>
       </div>
     </div>
   </div>

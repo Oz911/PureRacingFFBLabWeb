@@ -154,6 +154,7 @@ h2 span,h1 span{color:var(--accent)}
 .dl .v{font:700 italic 40px/1 var(--title)}
 .dl .s{color:var(--dim);font-size:14px;margin-top:6px}
 .dl .btn{width:100%;justify-content:center;margin-top:18px}
+.dl .btn.dc{margin-top:10px}
 .dl .warn{margin-top:16px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
 
 /* ---------- Soutien (dans le bloc de téléchargement) ---------- */
