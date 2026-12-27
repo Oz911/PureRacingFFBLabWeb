@@ -48,7 +48,7 @@ body.clair .pill{color:#fff}
 body.clair .card .img.pitcrew{background:radial-gradient(ellipse at 30% 30%,#2a3a5f 0%,#0F1B3D 80%)}
 body.clair .card .n{background:rgba(15,27,61,.75)}
 body.clair .games figure{background:var(--navy)}body.clair .games figcaption{color:#D5DCE7}
-body.clair .cards.lead4{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:900px){body.clair .cards.lead4{grid-template-columns:minmax(0,1fr)}}
+body.clair .cards.lead4{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:900px){body.clair .cards.lead4{grid-template-columns:minmax(0,1fr)}}
 /* ---------- Pages des modules (7/12) : en-tête bleu nuit, contenu clair ---------- */
 body.clair .mhero{--text:#FFFFFF;--muted:#D5DCE7;--dim:#AEB8C8;color:#fff;background:var(--navy)}
 body.clair .mhero .veil{background:linear-gradient(90deg,rgba(15,27,61,.96) 0%,rgba(15,27,61,.82) 42%,rgba(15,27,61,.25) 80%),linear-gradient(0deg,rgba(15,27,61,.9) 0%,rgba(15,27,61,0) 50%)}

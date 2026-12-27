@@ -123,6 +123,7 @@ Même principe que l'accueil : une page Odoo par module (section en Hauteur « A
 | /engine-bass-shaker | Engine | site/engine.html |
 | /ffb-analyzer | FFB Analyzer | site/ffb-analyzer.html |
 | /dashboard | Dash | site/dash.html |
+| /selecteur | Sélecteur volant (**page à créer**, 0.23.0) | site/selecteur.html |
 
 **Télémétrie supprimée (7/12)** : retirer `/telemetrie` du menu, puis Site web → Configuration → Redirections :
 `/telemetrie` → `/training`, type 301. (En secours, `site/telemetrie.html` renvoie aussi vers la page de l'ingénieur performance.)

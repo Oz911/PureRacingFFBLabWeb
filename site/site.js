@@ -25,6 +25,7 @@ window.PRFX = {
     motion: '/motion',
     'ffb-analyzer': '/ffb-analyzer',
     dash: '/dashboard',
+    selecteur: '/selecteur',
   },
 };
 

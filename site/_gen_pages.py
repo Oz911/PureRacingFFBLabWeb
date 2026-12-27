@@ -4,7 +4,7 @@ OUT = sys.argv[1]
 # À augmenter quand site.css ou site.js changent : les navigateurs gardent l'ancien fichier 10 min.
 VERSION = '40'
 # Captures refaites : nouveau paramètre pour que les navigateurs ne gardent pas l'ancienne image.
-CAPV = {'inge-strategie.jpg': '20261216'}
+CAPV = {'inge-strategie.jpg': '20261216', 'selecteur.jpg': '20261227'}
 
 HEAD = '''<!doctype html>
 <html lang="fr">
@@ -17,7 +17,7 @@ HEAD = '''<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v={V}">
-<link rel="stylesheet" href="theme-clair.css?v=2">
+<link rel="stylesheet" href="theme-clair.css?v=3">
 </head>
 <body class="clair">
 '''
@@ -314,7 +314,30 @@ dict(file='ffb-analyzer.html', num='08', name='FFB Analyzer', title='FFB Analyze
          ("Jeu", "Le Mans Ultimate."),
          ("Sessions", "Chaque séance est enregistrée : tu compares tes réglages d'un jour à l'autre."),
          ("Tablette", "Une page de suivi en direct s'ouvre sur une tablette ou un téléphone du même Wi-Fi.")],
-  next=dict(t='Retour <span>à Pit Box</span>', p="Les huit modules, la vidéo et l'installation.", page='accueil', label='Accueil')),
+  next=dict(t='Ensuite : <span>Sélecteur volant</span>', p="Tes réglages de LMU à la molette, avec Pit Box Full.", page='selecteur', label='09 · Sélecteur volant')),
+
+# ------------------------------------------------------------------ SÉLECTEUR VOLANT (Pit Box Full, 27/12)
+dict(file='selecteur.html', num='09', name='Sélecteur volant', title='Sélecteur', img='selecteur.jpg',
+  desc="Sélecteur volant, module de Pit Box Full : une molette du volant choisit le réglage de Le Mans Ultimate, une autre le change, et le dashboard PRD PIT BOX l'affiche.",
+  sub='Tes réglages <span>à la molette</span>',
+  lead="Une molette de ton volant choisit le réglage, une autre le change : TC, ABS, carto moteur, répartition de freinage… Le dashboard PRD PIT BOX affiche en grand le réglage choisi et sa valeur. Plus besoin d'un bouton par réglage, ni de quitter la piste des yeux.",
+  chips=['Pit Box Full', 'Le Mans Ultimate', '10 réglages', 'Manette virtuelle de SimHub'],
+  features=[
+    dict(kicker='En piste', h2='Choisis, <span>tourne, c\'est réglé</span>', cap='selecteur.jpg', alt='Dashboard PRD PIT BOX : le Sélecteur volant affiche TC 8, ARB AVANT 10, REGEN 200 et ABS',
+      paras=["La première molette passe d'un réglage à l'autre, la seconde le change d'un cran. À chaque mouvement, le dashboard affiche le réglage et sa valeur, puis chaque cran (4 → 5)."],
+      bullets=["<b>Dix réglages</b> : TC, TC CUT, TC SLIP, ABS, carto moteur, récupération, frein moteur, barres antiroulis avant et arrière, répartition de freinage.",
+               "<b>La vraie valeur</b>, lue dans le jeu : « — » quand la voiture n'a pas ce réglage."]),
+  ],
+  boxes=dict(kicker='Mise en place', h2='Rien <span>à régler à la main</span>',
+    groups=[[('1', 'Tes molettes', "Dans Pit Box, tu choisis la molette qui sélectionne et les commandes − / + qui changent la valeur."),
+             ('2', 'Les touches de LMU', "Pit Box relie lui-même les touches du jeu à la manette virtuelle de SimHub : ni vJoy, ni Control Mapper. Il le fait jeu fermé, après une copie de tes réglages."),
+             ('3', 'Retour en arrière', "Un clic remet tes touches de LMU exactement comme avant.")]]),
+  table=[("Version", "Pit Box Full, offert aux donateurs."),
+         ("Jeu", "Le Mans Ultimate."),
+         ("SimHub", "9.13.15 ou plus récent : la manette virtuelle de SimHub remplace vJoy."),
+         ("Première fois", "LMU ne donne l'identifiant de la manette qu'une fois lancé : Pit Box te demande de lancer le jeu puis de le quitter, et termine seul."),
+         ("Affichage", "Sur le dashboard PRD PIT BOX, écran Course.")],
+  next=dict(t='Retour <span>à Pit Box</span>', p="Les neuf modules, la vidéo et l'installation.", page='accueil', label='Accueil')),
 
 # ------------------------------------------------------------------ DASH
 dict(file='dash.html', num='05', name='Dash', title='Dash', img='dash.jpg',
