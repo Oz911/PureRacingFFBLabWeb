@@ -4,7 +4,7 @@ OUT = sys.argv[1]
 # À augmenter quand site.css ou site.js changent : les navigateurs gardent l'ancien fichier 10 min.
 VERSION = '40'
 # Captures refaites : nouveau paramètre pour que les navigateurs ne gardent pas l'ancienne image.
-CAPV = {'inge-strategie.jpg': '20261216', 'selecteur.jpg': '20261227'}
+CAPV = {'inge-strategie.jpg': '20261216', 'selecteur.jpg': '20261227b', 'selecteur-page.jpg': '20261227'}
 
 HEAD = '''<!doctype html>
 <html lang="fr">
@@ -327,6 +327,10 @@ dict(file='selecteur.html', num='09', name='Sélecteur volant', title='Sélecteu
       paras=["La première molette passe d'un réglage à l'autre, la seconde le change d'un cran. À chaque mouvement, le dashboard affiche le réglage et sa valeur, puis chaque cran (4 → 5)."],
       bullets=["<b>Dix réglages</b> : TC, TC CUT, TC SLIP, ABS, carto moteur, récupération, frein moteur, barres antiroulis avant et arrière, répartition de freinage.",
                "<b>La vraie valeur</b>, lue dans le jeu : « — » quand la voiture n'a pas ce réglage."]),
+    dict(kicker='Dans Pit Box', h2='Ta molette, <span>tes réglages</span>', cap='selecteur-page.jpg', alt='Page Sélecteur volant de Pit Box : molette de choix, aperçu du dashboard, molette de réglage et les 12 positions',
+      paras=["La page du Sélecteur montre ta molette de choix et ses positions, l'aperçu du dashboard et la molette de réglage. Tu l'essaies hors piste : tourne tes molettes, le dashboard suit."],
+      bullets=["<b>Tes positions</b> : déjà remplies, dans l'ordre que tu veux.",
+               "<b>Pit Box fait le reste</b> : état du jeu, de la manette virtuelle et des touches de LMU, d'un coup d'œil."]),
   ],
   boxes=dict(kicker='Mise en place', h2='Rien <span>à régler à la main</span>',
     groups=[[('1', 'Tes molettes', "Dans Pit Box, tu choisis la molette qui sélectionne et les commandes − / + qui changent la valeur."),
