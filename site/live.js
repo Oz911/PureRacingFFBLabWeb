@@ -45,6 +45,7 @@
     + '.lv a:focus-visible,.lv button:focus-visible{outline:2px solid #45BCEB;outline-offset:3px}'
     + '@keyframes lvIn{from{opacity:0}}'
     + '@media (max-width:760px){.lv-fond{padding:10px}.lv{flex-direction:column}.lv-vid{width:100%;height:240px}.lv-vid img{min-height:0;height:240px;object-position:center 30%}.lv-vid.on{height:auto}.lv-vid.on video{position:static;min-height:0;height:auto;max-height:70vh;object-fit:contain}.lv-x{background:rgba(0,0,0,.55)}.lv-jour{font-size:24px}.lv-h{font-size:54px}.lv-txt{padding:20px 16px;gap:14px}.lv-prog li{height:40px}.lv-prog b{width:48px;font-size:16px}.lv-prog span{font-size:16px;padding-left:12px}.lv-go{font-size:18px;padding:0 18px}.lv-tard{font-size:17px;padding:0 16px}}'
+    + '.lv-fond.cadre{position:absolute;inset:auto;top:0;left:0;right:0;display:block;padding:0}.lv-fond.cadre .lv{position:absolute;left:0;right:0;margin:0 auto;max-width:calc(100% - 32px)}'
     + '@media (prefers-reduced-motion:reduce){.lv-fond{animation:none}}';
 
   function ouvrir() {
@@ -68,12 +69,35 @@
       + '<button class="lv-tard" type="button">PLUS TARD</button></div>'
       + '</div></div>';
     document.body.appendChild(fond);
+    // Dans Odoo, la page est un cadre aussi haut qu'elle : « fixed » centrerait la fenêtre au milieu de
+    // toute la page. On la place au milieu de la zone visible, mesurée avec IntersectionObserver
+    // (même méthode que l'invitation Discord de site.js).
+    var io = null;
+    if (window.self !== window.top) {
+      fond.classList.add('cadre');
+      fond.style.height = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) + 'px';
+      var boite = fond.firstChild;
+      var placer = function (haut, h, mesure) {
+        if (mesure) boite.style.maxHeight = Math.max(420, h - 32) + 'px';
+        var max = fond.offsetHeight - boite.offsetHeight - 16;
+        boite.style.top = Math.max(16, Math.min(max, haut + (h - boite.offsetHeight) / 2)) + 'px';
+      };
+      placer(window.scrollY, Math.min(window.innerHeight, (screen.availHeight || 900) * .9));
+      if ('IntersectionObserver' in window) {
+        io = new IntersectionObserver(function (en) {
+          var v = en[0].intersectionRect;
+          if (v.height > 40) { placer(v.top + window.scrollY, v.height, true); io.disconnect(); }
+        });
+        io.observe(fond);
+      }
+    }
     var avant = document.activeElement;
     function fermer() {
       try { localStorage.setItem('prfx-' + LIVE.id, 'vu'); } catch (e) {}
       var v = fond.querySelector('video'); if (v) v.pause();
+      if (io) io.disconnect();
       fond.remove(); document.removeEventListener('keydown', clavier);
-      if (avant && avant.focus) avant.focus();
+      if (avant && avant.focus) avant.focus({ preventScroll: true });
     }
     function clavier(e) {
       if (e.key === 'Escape') { fermer(); return; }
@@ -93,7 +117,7 @@
       var v = document.createElement('video'); v.src = LIVE.video; v.controls = true; v.playsInline = true; v.poster = LIVE.affiche;
       vid.appendChild(v); v.focus(); var p = v.play(); if (p && p.catch) p.catch(function () { v.muted = true; v.play(); });
     });
-    fond.querySelector('.lv-go').focus();
+    fond.querySelector('.lv-go').focus({ preventScroll: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(ouvrir, 600); });
   else setTimeout(ouvrir, 600);
