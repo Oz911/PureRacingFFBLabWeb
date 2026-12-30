@@ -4,7 +4,7 @@ OUT = sys.argv[1]
 # À augmenter quand site.css ou site.js changent : les navigateurs gardent l'ancien fichier 10 min.
 VERSION = '42'
 # Captures refaites : nouveau paramètre pour que les navigateurs ne gardent pas l'ancienne image.
-CAPV = {'inge-strategie.jpg': '20261216', 'selecteur.jpg': '20261227b', 'selecteur-page.jpg': '20261227'}
+CAPV = {'inge-strategie.jpg': '20261216', 'selecteur.jpg': '20261227b', 'selecteur-page.jpg': '20261227', 'spotter.jpg': '20261230'}
 
 HEAD = '''<!doctype html>
 <html lang="fr">
@@ -161,7 +161,7 @@ dict(file='spotter.html', num='01', name='Spotter', title='Spotter', img='spotte
   lead="Pas de HUD, pas d'overlay : ton spotter te parle dans le casque, en français. Voitures à gauche et à droite, drapeaux, stands, météo. Tes yeux restent sur la piste.",
   chips=['Le Mans Ultimate', 'En français', 'À la voix', 'Un bouton du volant'],
   features=[
-    dict(kicker='En piste', h2='Il voit <span>ce que tu ne vois pas</span>', cap='spotter.jpg', alt='Page Spotter : micro, bouton du volant, voix et annonces',
+    dict(kicker='En piste', h2='Il voit <span>ce que tu ne vois pas</span>', cap='spotter.jpg', alt='Page Spotter : les quatre voix de la radio, leur volume et leurs annonces',
       bullets=["<b>Voiture à gauche, à droite</b>, trois de front, puis « dégagé ».",
                "<b>Drapeaux</b>, <b>tour invalidé</b>, <b>pénalités</b>.",
                "<b>Stands</b> : l'entrée qui approche et de quel côté, le limiteur, le retour en piste.",
