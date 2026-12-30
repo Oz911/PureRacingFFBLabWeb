@@ -2,7 +2,7 @@
 import html, sys
 OUT = sys.argv[1]
 # À augmenter quand site.css ou site.js changent : les navigateurs gardent l'ancien fichier 10 min.
-VERSION = '41'
+VERSION = '42'
 # Captures refaites : nouveau paramètre pour que les navigateurs ne gardent pas l'ancienne image.
 CAPV = {'inge-strategie.jpg': '20261216', 'selecteur.jpg': '20261227b', 'selecteur-page.jpg': '20261227'}
 
